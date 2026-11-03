@@ -409,6 +409,37 @@ ul { margin: 0; padding: 0; }
 .call-end { margin-top: auto; width: 64px; height: 64px; border-radius: 50%; background: #d64545; display: inline-flex; align-items: center; justify-content: center; }
 .call-end .icon { width: 28px; height: 28px; transform: rotate(135deg); }
 
+/* Telefonat mit dem KI-Assistenten */
+.phone--call .phone-screen { background: #16222a; color: #fff; }
+.phone--call .phone-status { color: #fff; }
+.call-top { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 16px 12px; }
+.call-top .chat-avatar { width: 64px; height: 64px; margin-bottom: 10px; background: rgba(255,255,255,.1); color: #fff; }
+.call-top .chat-avatar .icon { width: 28px; height: 28px; }
+.call-top strong { font-size: 1.1rem; font-weight: 600; }
+.phone--call .call-status { margin-top: 2px; font-size: .82rem; color: #b8c4cb; font-variant-numeric: tabular-nums; }
+.call-badge { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(72,187,120,.18); color: #8ee0ae; transition: opacity .4s; }
+.call-badge .icon { width: 13px; height: 13px; }
+.call-badge.is-hidden { opacity: 0; }
+.phone--call.is-ringing .chat-avatar { animation: ring 1s ease-in-out infinite; }
+.phone--call.is-ended .call-status { color: #f2a7a7; }
+.phone--call .chat-body.call-transcript { background: transparent; border-top: 1px solid rgba(255,255,255,.08); padding: 12px; }
+.phone--call .msg { font-size: .84rem; }
+.phone--call .msg[data-who]:not([data-who=""])::before { content: attr(data-who); display: block; font-size: .66rem; font-weight: 600; letter-spacing: .02em; opacity: .7; margin-bottom: 2px; }
+.phone--call .msg--bot { background: rgba(255,255,255,.1); color: #fff; border: 0; }
+.phone--call .msg--user { background: var(--accent); color: #fff; }
+.phone--call .msg--system { color: #9fb0ba; }
+.phone--call .typing { background: rgba(255,255,255,.1); border: 0; }
+.typing.speaking { align-items: center; gap: 3px; padding: 12px 14px; }
+.typing.speaking i { width: 3px; height: 14px; border-radius: 2px; background: #8ee0ae; animation: speak .9s ease-in-out infinite; }
+.typing.speaking i:nth-child(2) { animation-delay: .15s; }
+.typing.speaking i:nth-child(3) { animation-delay: .3s; }
+.typing.speaking i:nth-child(4) { animation-delay: .45s; }
+.typing.speaking i:nth-child(5) { animation-delay: .6s; }
+.call-actions { display: flex; justify-content: center; padding: 12px 0 22px; }
+.phone--call.is-ended .call-end { opacity: .45; }
+@keyframes ring { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(142,224,174,.5); } 50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(142,224,174,0); } }
+@keyframes speak { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+
 /* 7. Animationen & Hilfsklassen ------------------------------------------- */
 @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
