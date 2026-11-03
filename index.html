@@ -400,8 +400,7 @@
         </ul>
       </div>
 
-      <!-- Formular: wird vorerst per mailto: verschickt (siehe assets/js/main.js).
-           Später kann hier ein Formular-Dienst oder ein eigener Endpunkt eingetragen werden. -->
+      <!-- Formular: wird über FormSubmit (formsubmit.co) verschickt, siehe assets/js/main.js. -->
       <form class="form-card reveal" id="contact-form" novalidate>
         <div class="form-grid">
           <div class="field">
@@ -436,13 +435,14 @@
             <label for="f-nachricht">Nachricht <span class="opt">(optional)</span></label>
             <textarea id="f-nachricht" name="nachricht" placeholder="Zum Beispiel: Welcher Bot interessiert Sie, wann sind Sie gut erreichbar?"></textarea>
           </div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <label class="form-consent full">
             <input type="checkbox" id="f-consent" required>
-            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet und dafür über den Formular-Dienst FormSubmit an uns übermittelt werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
           </label>
           <div class="full">
             <button class="btn btn--primary btn--block" type="submit">Erstgespräch vereinbaren <svg class="icon"><use href="#i-send"/></svg></button>
-            <p class="form-hint">Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer fertig ausgefüllten Nachricht.</p>
+            <p class="form-hint">Ihre Anfrage wird direkt an uns gesendet. Wir melden uns schnellstmöglich bei Ihnen.</p>
             <p class="form-status" id="form-status" role="status"></p>
           </div>
         </div>
