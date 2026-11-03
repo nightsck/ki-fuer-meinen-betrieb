@@ -11,6 +11,8 @@
      { file: 'Dateiname.pdf' }       Kunde schickt eine Datei
      { card: function () {...} }     Ergebnis-Karte (Kalender, E-Mail, Zusammenfassung)
      { call: true }                  (nur Handy) Anruf, bei dem niemand rangeht
+     { ring: true }                  (Telefon) Anruf klingelt, KI-Assistent nimmt an
+     { hangup: true }                (Telefon) Gespräch wird beendet
      { wait: 800 }                   kurze Pause in Millisekunden
 
    Läuft komplett im Browser, ohne Server.
@@ -83,20 +85,23 @@
     },
 
     anruf: {
-      title: 'Missed-Call-Bot',
-      text: 'Wenn niemand ans Telefon geht, bekommt der Anrufer sofort eine Nachricht. Der Bot fragt das Anliegen ab – und Sie rufen gezielt zurück.',
-      scenario: 'Herr Müller liegt unter einem Auto, das Telefon klingelt ins Leere. Der Anrufer braucht dringend neue Winterreifen.',
-      device: 'phone',
-      head: BETRIEB, sub: 'SMS',
+      title: 'Telefon-Assistent',
+      text: 'Wenn Sie nicht rangehen können, nimmt der KI-Assistent den Anruf nach ein paar Klingeltönen an. Er fragt das Anliegen ab, hält alles fest und schickt Ihnen eine Zusammenfassung zum Zurückrufen.',
+      scenario: 'Herr Müller liegt unter einem Auto, das Telefon klingelt. Der Anrufer braucht dringend neue Winterreifen.',
+      device: 'call',
+      head: BETRIEB, sub: 'Mobil · 0151 2345678',
       steps: [
-        { call: true },
-        { bot: 'Hallo, hier ist die Autowerkstatt Müller. Wir konnten Ihren Anruf gerade leider nicht annehmen – wir sind vermutlich in der Werkstatt. Worum geht es? Antworten Sie einfach auf diese Nachricht.' },
+        { ring: true },
+        { bot: 'Autowerkstatt Müller, guten Tag! Hier spricht der digitale Telefonassistent – ich bin eine KI. Das Team ist gerade in der Werkstatt. Wie kann ich Ihnen helfen?' },
         { user: 'Hallo, ich bräuchte bis Freitag neue Winterreifen für meinen Skoda Octavia.' },
-        { bot: 'Danke! Haben Sie die Reifen schon, oder sollen wir welche besorgen?' },
+        { bot: 'Gern. Haben Sie die Reifen schon, oder sollen wir welche besorgen?' },
         { user: 'Bitte besorgen. Größe 205/55 R16.' },
-        { bot: 'Notiert. Herr Müller ruft Sie heute bis 16 Uhr mit einem Angebot zurück.' },
+        { bot: 'Notiert: 205/55 R16 für einen Skoda Octavia, bis Freitag. Darf Herr Müller Sie unter dieser Nummer zurückrufen?' },
+        { user: 'Ja, gerne.' },
+        { bot: 'Danke! Herr Müller ruft Sie heute bis 16 Uhr mit einem Angebot zurück. Auf Wiederhören!' },
+        { hangup: true },
         { card: function () {
-            return resultCard({ cls: 'result--ok', icon: 'i-clipboard', label: 'Zusammenfassung für Herrn Müller',
+            return resultCard({ cls: 'result--ok', icon: 'i-clipboard', label: 'Zusammenfassung an Herrn Müller',
               title: 'Rückruf bis 16:00 Uhr', rows: [['Anliegen', 'Winterreifen besorgen und montieren'], ['Fahrzeug', 'Skoda Octavia, 205/55 R16'], ['Bis', 'Freitag'], ['Telefon', '0151 2345678']] });
           } }
       ]
@@ -144,6 +149,8 @@
   var state = 'idle';     // idle | running | done
   var body = null;        // Nachrichtenbereich des aktuellen Geräts
   var callScreen = null;
+  var callTimer = null;   // Gesprächsdauer im Telefon-Demo
+  var isCall = false;
 
   function icon(id) { return '<svg class="icon"><use href="#' + id + '"/></svg>'; }
 
@@ -153,8 +160,26 @@
     });
   }
 
+  function stopTimer() { if (callTimer) { clearInterval(callTimer); callTimer = null; } }
+
   function buildDevice(demo) {
-    if (demo.device === 'phone') {
+    stopTimer();
+    isCall = demo.device === 'call';
+    if (isCall) {
+      deviceWrap.innerHTML =
+        '<div class="phone phone--call" aria-label="Beispiel: Telefonat mit dem KI-Assistenten">' +
+          '<div class="phone-screen">' +
+            '<div class="phone-notch"></div>' +
+            '<div class="phone-status"><span>14:32</span><span>5G</span></div>' +
+            '<div class="call-top"><span class="chat-avatar">' + icon('i-wrench') + '</span>' +
+              '<strong>' + demo.head + '</strong><span class="call-status">' + demo.sub + '</span>' +
+              '<span class="call-badge is-hidden">' + icon('i-bot') + 'KI-Telefonassistent</span></div>' +
+            '<div class="chat-body call-transcript"></div>' +
+            '<div class="call-actions"><span class="call-end">' + icon('i-phone') + '</span></div>' +
+          '</div>' +
+        '</div>';
+      callScreen = deviceWrap.querySelector('.phone--call');
+    } else if (demo.device === 'phone') {
       deviceWrap.innerHTML =
         '<div class="phone" aria-label="Beispiel: Handy des Anrufers">' +
           '<div class="phone-screen">' +
@@ -207,6 +232,45 @@
       return;
     }
 
+    if (step.ring) {
+      var st = callScreen.querySelector('.call-status');
+      callScreen.classList.add('is-ringing');
+      st.textContent = 'Klingelt …';
+      await sleep(2200, id);
+      callScreen.classList.remove('is-ringing');
+      callScreen.querySelector('.call-badge').classList.remove('is-hidden');
+      var start = Date.now();
+      var fmt = function () { var secs = Math.floor((Date.now() - start) / 1000); return Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'); };
+      st.textContent = 'Verbunden · ' + fmt();
+      stopTimer();
+      callTimer = setInterval(function () {
+        if (id !== runId) { stopTimer(); return; }
+        st.textContent = 'Verbunden · ' + fmt();
+      }, 250);
+      var info = document.createElement('div');
+      info.className = 'msg msg--system';
+      info.innerHTML = icon('i-phone');
+      info.appendChild(document.createTextNode('Niemand frei – der KI-Assistent nimmt an'));
+      append(info);
+      await sleep(600, id);
+      return;
+    }
+
+    if (step.hangup) {
+      await sleep(500, id);
+      stopTimer();
+      var st2 = callScreen.querySelector('.call-status');
+      st2.textContent = st2.textContent.replace('Verbunden', 'Anruf beendet');
+      callScreen.classList.add('is-ended');
+      var end = document.createElement('div');
+      end.className = 'msg msg--system';
+      end.innerHTML = icon('i-forward');
+      end.appendChild(document.createTextNode('Zusammenfassung an die Werkstatt geschickt'));
+      append(end);
+      await sleep(700, id);
+      return;
+    }
+
     if (step.call) {
       var status = callScreen.querySelector('.call-status');
       callScreen.classList.remove('is-hidden');
@@ -226,20 +290,20 @@
 
     if (step.bot) {
       var t = document.createElement('div');
-      t.className = 'typing';
-      t.setAttribute('aria-label', 'schreibt');
-      t.innerHTML = '<i></i><i></i><i></i>';
+      t.className = isCall ? 'typing speaking' : 'typing';
+      t.setAttribute('aria-label', isCall ? 'spricht' : 'schreibt');
+      t.innerHTML = isCall ? '<i></i><i></i><i></i><i></i><i></i>' : '<i></i><i></i><i></i>';
       append(t);
       await sleep(Math.min(1700, 600 + step.bot.length * 9), id);
       t.remove();
-      msg('msg--bot', step.bot);
+      msg('msg--bot', step.bot).setAttribute('data-who', isCall ? 'KI-Assistent' : '');
       await sleep(650, id);
       return;
     }
 
     if (step.user) {
       await sleep(500, id);
-      msg('msg--user', step.user);
+      msg('msg--user', step.user).setAttribute('data-who', isCall ? 'Anrufer' : '');
       await sleep(450, id);
       return;
     }
