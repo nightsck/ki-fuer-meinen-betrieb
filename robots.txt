@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xn--ki-fr-meinen-betrieb-sec.de/sitemap.xml

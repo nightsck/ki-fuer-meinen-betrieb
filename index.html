@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO: Titel und Beschreibung (bei Bedarf hier anpassen) ===== -->
+  <title>KI für meinen Betrieb – KI-Bots für Handwerk, Werkstätten und Praxen</title>
+  <meta name="description" content="Wir richten KI-Bots für kleine und mittlere Betriebe ein: Kundenchat, Terminbuchung, Rückmeldung bei verpassten Anrufen und Bewerbungen. Rund um die Uhr erreichbar, ohne zusätzliches Personal.">
+  <link rel="canonical" href="https://xn--ki-fr-meinen-betrieb-sec.de/">
+  <meta name="theme-color" content="#0b5468">
+
+  <!-- Open Graph (Vorschau beim Teilen in WhatsApp, LinkedIn usw.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="KI für meinen Betrieb">
+  <meta property="og:title" content="KI für meinen Betrieb – Ihr Betrieb erreichbar, rund um die Uhr">
+  <meta property="og:description" content="KI-Bots für kleine Betriebe: Kundenfragen beantworten, Termine buchen, verpasste Anrufe auffangen, Bewerbungen sortieren. Jetzt live ausprobieren.">
+  <meta property="og:url" content="https://xn--ki-fr-meinen-betrieb-sec.de/">
+  <meta property="og:image" content="https://xn--ki-fr-meinen-betrieb-sec.de/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ===== Icon-Bibliothek (Lucide, MIT-Lizenz) – wird unten per <use href="#i-..."> genutzt ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-calendar-x" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m14 14-4 4M10 14l4 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-phone-missed" viewBox="0 0 24 24"><path d="M22 2l-6 6M16 2l6 6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="m15 17 5-5-5-5"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></symbol>
+</svg>
+
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <!-- LOGO-PLATZHALTER: Ersetzen Sie .logo-mark durch <img src="assets/img/logo.svg" alt="KI für meinen Betrieb" height="34"> -->
+    <a class="logo" href="#top" aria-label="KI für meinen Betrieb – zur Startseite">
+      <span class="logo-mark" aria-hidden="true">KI</span>
+      <span>KI für meinen Betrieb</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#bots">Unsere Bots</a>
+      <a href="#demo">Live-Demo</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#faq">Fragen</a>
+    </nav>
+    <a class="btn btn--primary btn--small header-cta" href="#kontakt">Erstgespräch vereinbaren</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+    <a href="#bots">Unsere Bots</a>
+    <a href="#demo">Live-Demo</a>
+    <a href="#ablauf">So funktioniert's</a>
+    <a href="#faq">Häufige Fragen</a>
+    <a class="btn btn--primary btn--block" href="#kontakt">Erstgespräch vereinbaren</a>
+  </nav>
+</header>
+
+<main id="inhalt">
+
+  <!-- ===================== 1. HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Für Handwerk, Werkstätten, Praxen und Dienstleister</span>
+        <h1 id="hero-title">Ihr Betrieb erreichbar – rund um die Uhr, ohne zusätzliches Personal.</h1>
+        <p class="hero-lead">Unsere KI-Bots beantworten Kundenfragen, vergeben Termine, melden sich bei verpassten Anrufen und nehmen Bewerbungen entgegen. Sie arbeiten weiter, wie gewohnt – wir richten alles für Sie ein.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#demo">Demo ansehen <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#kontakt">Kostenloses Erstgespräch</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="icon"><use href="#i-check"/></svg>Keine Technikkenntnisse nötig</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>DSGVO-konform, Server in der EU</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Persönlicher Ansprechpartner</li>
+        </ul>
+      </div>
+
+      <!-- Beispielhafte Übersicht: zeigt, was die Bots über Nacht erledigt haben -->
+      <div class="card activity" aria-label="Beispiel: Was die Bots in einer Nacht erledigen">
+        <div class="activity-head">
+          <strong>Autowerkstatt Müller</strong>
+          <span>Heute, 07:30 Uhr</span>
+        </div>
+        <ul class="activity-list">
+          <li class="activity-item">
+            <span class="icon-badge"><svg class="icon"><use href="#i-message"/></svg></span>
+            <p><strong>3 Kundenfragen beantwortet</strong>Öffnungszeiten, Preis Ölwechsel, HU-Termine</p>
+            <time>22:47</time>
+          </li>
+          <li class="activity-item">
+            <span class="icon-badge"><svg class="icon"><use href="#i-calendar"/></svg></span>
+            <p><strong>2 Termine gebucht</strong>Direkt im Kalender eingetragen, Bestätigung versendet</p>
+            <time>06:12</time>
+          </li>
+          <li class="activity-item">
+            <span class="icon-badge"><svg class="icon"><use href="#i-phone-missed"/></svg></span>
+            <p><strong>1 verpasster Anruf aufgefangen</strong>Anliegen per SMS erfasst: Winterreifen bis Freitag</p>
+            <time>18:05</time>
+          </li>
+          <li class="activity-item">
+            <span class="icon-badge"><svg class="icon"><use href="#i-users"/></svg></span>
+            <p><strong>1 neue Bewerbung</strong>Kfz-Mechatroniker, Zusammenfassung liegt bereit</p>
+            <time>21:30</time>
+          </li>
+        </ul>
+        <div class="activity-foot">Beispielhafte Tagesübersicht für den Inhaber</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. PROBLEME ===================== -->
+  <section class="section section--soft" id="probleme" aria-labelledby="probleme-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kennen Sie das?</span>
+        <h2 id="probleme-title">Im Tagesgeschäft bleibt vieles liegen</h2>
+        <p>Wer mit den Händen arbeitet oder Patienten behandelt, kann nicht nebenbei ans Telefon, ins Postfach und in den Kalender schauen.</p>
+      </div>
+      <div class="grid grid--4">
+        <article class="card problem-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-phone-missed"/></svg></span>
+          <h3>Verpasste Anrufe</h3>
+          <p>Das Telefon klingelt, während Sie beim Kunden sind. Wer niemanden erreicht, ruft oft beim Nächsten an.</p>
+        </article>
+        <article class="card problem-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-calendar-x"/></svg></span>
+          <h3>Terminchaos</h3>
+          <p>Termine per Telefon, Zettel und WhatsApp – Rückfragen kosten Zeit, Doppelbuchungen kosten Nerven.</p>
+        </article>
+        <article class="card problem-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-inbox"/></svg></span>
+          <h3>Unbeantwortete Anfragen</h3>
+          <p>Immer wieder dieselben Fragen zu Preisen und Öffnungszeiten. Abends ist niemand mehr da, der antwortet.</p>
+        </article>
+        <article class="card problem-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-users"/></svg></span>
+          <h3>Bewerbungen bleiben liegen</h3>
+          <p>Gute Fachkräfte sind selten. Wer tagelang keine Antwort bekommt, ist schnell bei einem anderen Betrieb.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. UNSERE BOTS ===================== -->
+  <section class="section" id="bots" aria-labelledby="bots-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Unsere Bots</span>
+        <h2 id="bots-title">Vier Helfer, die Ihnen Arbeit abnehmen</h2>
+        <p>Jeder Bot übernimmt eine klar umrissene Aufgabe. Sie entscheiden, welche Sie brauchen – einzeln oder kombiniert.</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="card bot-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-message"/></svg></span>
+          <p class="bot-tag">Kundenchat-Bot</p>
+          <h3>Antworten auf Ihrer Website – auch nachts und am Wochenende</h3>
+          <p class="benefit">Weniger Anrufe mit Standardfragen, mehr Zeit für die eigentliche Arbeit.</p>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Beantwortet Fragen zu Öffnungszeiten, Preisen und Leistungen</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Kennt nur Ihre Angaben – erfindet keine Preise</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Leitet schwierige Fälle mit Rückrufnummer an Sie weiter</li>
+          </ul>
+          <button class="btn btn--ghost" type="button" data-demo-open="chat">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+
+        <article class="card bot-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-calendar"/></svg></span>
+          <p class="bot-tag">Terminbuchungs-Bot</p>
+          <h3>Kunden buchen selbst – direkt in Ihren Kalender</h3>
+          <p class="benefit">Keine Telefonate mehr, nur um einen Termin abzustimmen.</p>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Zeigt nur wirklich freie Zeiten aus Ihrem Google-Kalender</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Trägt den Termin automatisch ein</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Kunde erhält sofort eine Bestätigung per E-Mail</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Dauer und Pausen je Leistung einstellbar</li>
+          </ul>
+          <button class="btn btn--ghost" type="button" data-demo-open="termin">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+
+        <article class="card bot-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-phone-missed"/></svg></span>
+          <p class="bot-tag">Missed-Call-Bot</p>
+          <h3>Kein Anruf geht mehr verloren</h3>
+          <p class="benefit">Wenn Sie nicht rangehen können, meldet sich der Bot innerhalb von Sekunden beim Anrufer.</p>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Anrufer bekommt automatisch eine Nachricht</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Fragt das Anliegen ab und hält es fest</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Sie erhalten eine kurze Zusammenfassung zum Zurückrufen</li>
+          </ul>
+          <button class="btn btn--ghost" type="button" data-demo-open="anruf">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+
+        <article class="card bot-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-clipboard"/></svg></span>
+          <p class="bot-tag">Bewerbungs-Bot</p>
+          <h3>Bewerbungen sortiert auf dem Tisch</h3>
+          <p class="benefit">Bewerber bekommen sofort eine Antwort, Sie sehen das Wichtigste auf einen Blick.</p>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Nimmt Bewerbungen rund um die Uhr entgegen – auch ohne Anschreiben</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Stellt Ihre Vorab-Fragen (z. B. Führerschein, Eintrittsdatum)</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Fasst jede Bewerbung kurz für den Chef zusammen</li>
+          </ul>
+          <button class="btn btn--ghost" type="button" data-demo-open="bewerbung">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. INTERAKTIVE DEMO ===================== -->
+  <!-- Die Gesprächsverläufe stehen in assets/js/demos.js und lassen sich dort leicht ändern. -->
+  <section class="section section--soft" id="demo" aria-labelledby="demo-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Live-Demo</span>
+        <h2 id="demo-title">So sieht das für Ihre Kunden aus</h2>
+        <p>Am Beispiel der „Autowerkstatt Müller“. Wählen Sie einen Bot und sehen Sie zu, wie ein typisches Gespräch abläuft.</p>
+      </div>
+
+      <div class="demo-tabs" role="tablist" aria-label="Bot auswählen">
+        <button class="demo-tab" role="tab" type="button" id="tab-chat" data-demo="chat" aria-selected="true" aria-controls="demo-panel"><svg class="icon"><use href="#i-message"/></svg>Kundenchat</button>
+        <button class="demo-tab" role="tab" type="button" id="tab-termin" data-demo="termin" aria-selected="false" aria-controls="demo-panel" tabindex="-1"><svg class="icon"><use href="#i-calendar"/></svg>Terminbuchung</button>
+        <button class="demo-tab" role="tab" type="button" id="tab-anruf" data-demo="anruf" aria-selected="false" aria-controls="demo-panel" tabindex="-1"><svg class="icon"><use href="#i-phone-missed"/></svg>Verpasster Anruf</button>
+        <button class="demo-tab" role="tab" type="button" id="tab-bewerbung" data-demo="bewerbung" aria-selected="false" aria-controls="demo-panel" tabindex="-1"><svg class="icon"><use href="#i-clipboard"/></svg>Bewerbung</button>
+      </div>
+
+      <div class="demo-stage" id="demo-panel" role="tabpanel" aria-labelledby="tab-chat">
+        <div class="demo-info">
+          <h3 id="demo-heading">Kundenchat-Bot</h3>
+          <p id="demo-text"></p>
+          <div class="demo-scenario"><strong>Die Situation</strong><span id="demo-scenario"></span></div>
+          <div class="demo-controls">
+            <button class="btn btn--primary btn--small" type="button" id="demo-play"><svg class="icon"><use href="#i-play"/></svg>Demo abspielen</button>
+            <button class="btn btn--ghost btn--small" type="button" id="demo-restart"><svg class="icon"><use href="#i-restart"/></svg>Neu starten</button>
+          </div>
+          <p class="demo-note">Vorgespielte Beispieldialoge. Im echten Einsatz antwortet der Bot frei auf die Fragen Ihrer Kunden – auf Grundlage Ihrer Angaben.</p>
+        </div>
+        <div class="demo-device-wrap" id="demo-device" aria-live="polite">
+          <!-- Wird von demos.js befüllt (Chatfenster oder Handy) -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. SO FUNKTIONIERT'S ===================== -->
+  <section class="section" id="ablauf" aria-labelledby="ablauf-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">So funktioniert's</span>
+        <h2 id="ablauf-title">In drei Schritten zum eigenen Bot</h2>
+        <p>Sie müssen nichts installieren und nichts programmieren. Wir kümmern uns um die Technik.</p>
+      </div>
+      <ol class="steps">
+        <li class="card step reveal">
+          <span class="step-num">1</span>
+          <h3>Erstgespräch</h3>
+          <p>Wir sprechen über Ihren Betrieb, Ihre Abläufe und wo Ihnen am meisten Zeit verloren geht. Kostenlos und unverbindlich.</p>
+          <span class="meta"><svg class="icon"><use href="#i-clock"/></svg>ca. 30 Minuten, telefonisch oder vor Ort</span>
+        </li>
+        <li class="card step reveal">
+          <span class="step-num">2</span>
+          <h3>Einrichtung durch uns</h3>
+          <p>Wir richten den Bot mit Ihren Leistungen, Preisen und Zeiten ein, verbinden Kalender und Website und testen alles gemeinsam mit Ihnen.</p>
+          <span class="meta"><svg class="icon"><use href="#i-wrench"/></svg>in der Regel <span class="placeholder">[X] Werktage</span></span>
+        </li>
+        <li class="card step reveal">
+          <span class="step-num">3</span>
+          <h3>Der Bot läuft</h3>
+          <p>Ihr Bot ist für Kunden da. Sie erhalten Termine und Zusammenfassungen dort, wo Sie sie ohnehin lesen. Änderungen übernehmen wir.</p>
+          <span class="meta"><svg class="icon"><use href="#i-headset"/></svg>laufende Betreuung inklusive</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 6. VORTEILE / VERTRAUEN ===================== -->
+  <section class="section section--soft" id="vorteile" aria-labelledby="vorteile-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Worauf Sie sich verlassen können</span>
+        <h2 id="vorteile-title">Seriös, sicher und persönlich</h2>
+      </div>
+      <div class="grid grid--4">
+        <article class="card trust-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <h3>DSGVO-konform</h3>
+          <p>Wir erheben nur die Daten, die für die Anfrage nötig sind, und schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung.</p>
+        </article>
+        <article class="card trust-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-server"/></svg></span>
+          <h3>Server in der EU</h3>
+          <p>Die Daten Ihrer Kunden werden auf Servern innerhalb der Europäischen Union verarbeitet.</p>
+        </article>
+        <article class="card trust-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-headset"/></svg></span>
+          <h3>Persönliche Betreuung</h3>
+          <p>Sie haben einen festen Ansprechpartner, der Ihren Betrieb kennt – keine Hotline, kein Ticketsystem.</p>
+        </article>
+        <article class="card trust-card reveal">
+          <span class="icon-badge"><svg class="icon"><use href="#i-wrench"/></svg></span>
+          <h3>Keine Technik nötig</h3>
+          <p>Sie brauchen weder neue Geräte noch Software. Wir richten alles ein und kümmern uns um Änderungen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. FAQ ===================== -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Häufige Fragen</span>
+        <h2 id="faq-title">Was Inhaber uns oft fragen</h2>
+        <p>Ihre Frage ist nicht dabei? Rufen Sie uns an oder schreiben Sie uns – wir antworten persönlich.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Was kostet ein Bot?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer">
+            <!-- PREIS-PLATZHALTER: hier Ihre Preise eintragen -->
+            <p>Die Einrichtung kostet einmalig <span class="placeholder">[Preis Einrichtung] €</span>, der laufende Betrieb inklusive Betreuung <span class="placeholder">[Preis] € pro Monat</span>. Den genauen Preis besprechen wir im Erstgespräch – abhängig davon, welche Bots Sie nutzen möchten.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Wie lange dauert die Einrichtung?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>In der Regel ist Ihr Bot innerhalb von <span class="placeholder">[X] Werktagen</span> einsatzbereit. Von Ihnen brauchen wir dafür nur ein Gespräch und Ihre Angaben zu Leistungen, Preisen und Zeiten.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Ist das datenschutzkonform?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Ja. Wir verarbeiten nur die Daten, die für die jeweilige Anfrage nötig sind, nutzen Server in der EU und schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung (AVV). Ihre Kunden werden im Chat transparent darauf hingewiesen, dass sie mit einem Bot schreiben.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Passt das zu meinem Betrieb?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Unsere Bots sind für kleine und mittlere Betriebe gemacht: Handwerk, Kfz-Werkstätten, Praxen, Friseure, Reinigungsfirmen und andere Dienstleister. Im Erstgespräch sagen wir Ihnen ehrlich, ob sich ein Bot für Sie lohnt – und welcher.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Was passiert, wenn der Bot eine Frage nicht beantworten kann?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Dann sagt er das offen, statt zu raten. Er nimmt das Anliegen und eine Rückrufnummer auf und leitet beides an Sie weiter. So geht keine Anfrage verloren, und Sie entscheiden selbst, wie es weitergeht.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Muss ich mich mit Technik auskennen?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Nein. Wir übernehmen Einrichtung, Anbindung an Website und Kalender sowie spätere Änderungen. Sie sagen uns zum Beispiel einfach, dass sich Ihre Öffnungszeiten ändern – wir passen den Bot an.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Kann ich den Bot vorher ausprobieren?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Ja. Oben auf dieser Seite sehen Sie bereits Beispiele. Nach dem Erstgespräch richten wir Ihnen gern eine Testversion mit den Daten Ihres Betriebs ein, bevor Sie sich entscheiden.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Bin ich lange vertraglich gebunden?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p><span class="placeholder">[Vertragslaufzeit / Kündigungsfrist eintragen, z. B. „Nein, monatlich kündbar.“]</span></p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8. KONTAKT / CTA ===================== -->
+  <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Kostenloses Erstgespräch</span>
+        <h2 id="kontakt-title">Lassen Sie uns über Ihren Betrieb sprechen</h2>
+        <p class="contact-lead">In 30 Minuten klären wir, wo ein Bot Ihnen Arbeit abnimmt – und wo nicht. Unverbindlich und ohne Verkaufsdruck.</p>
+        <ul class="contact-list">
+          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:kifuermeinenbetrieb@gmail.com">kifuermeinenbetrieb@gmail.com</a></li>
+          <li><svg class="icon"><use href="#i-phone"/></svg><span class="placeholder">[Telefonnummer]</span></li>
+          <li><svg class="icon"><use href="#i-clock"/></svg>Antwort in der Regel innerhalb eines Werktags</li>
+        </ul>
+      </div>
+
+      <!-- Formular: wird vorerst per mailto: verschickt (siehe assets/js/main.js).
+           Später kann hier ein Formular-Dienst oder ein eigener Endpunkt eingetragen werden. -->
+      <form class="form-card reveal" id="contact-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Ihr Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-betrieb">Betrieb</label>
+            <input id="f-betrieb" name="betrieb" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="f-branche">Branche</label>
+            <select id="f-branche" name="branche">
+              <option value="">Bitte wählen</option>
+              <option>Handwerk</option>
+              <option>Kfz-Werkstatt</option>
+              <option>Arzt- oder Therapiepraxis</option>
+              <option>Friseur / Kosmetik</option>
+              <option>Dienstleistung</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-telefon">Telefon</label>
+            <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field full">
+            <label for="f-email">E-Mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field full">
+            <label for="f-nachricht">Nachricht <span class="opt">(optional)</span></label>
+            <textarea id="f-nachricht" name="nachricht" placeholder="Zum Beispiel: Welcher Bot interessiert Sie, wann sind Sie gut erreichbar?"></textarea>
+          </div>
+          <label class="form-consent full">
+            <input type="checkbox" id="f-consent" required>
+            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+          </label>
+          <div class="full">
+            <button class="btn btn--primary btn--block" type="submit">Erstgespräch vereinbaren <svg class="icon"><use href="#i-send"/></svg></button>
+            <p class="form-hint">Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer fertig ausgefüllten Nachricht.</p>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 9. FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>© <span id="year">2026</span> KI für meinen Betrieb · <a href="mailto:kifuermeinenbetrieb@gmail.com">kifuermeinenbetrieb@gmail.com</a></div>
+    <ul class="footer-links">
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/demos.js" defer></script>
+</body>
+</html>
