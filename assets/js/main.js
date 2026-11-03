@@ -3,7 +3,7 @@
    - Header-Schatten beim Scrollen
    - Mobiles Menü
    - Dezentes Einblenden beim Scrollen
-   - Kontaktformular (vorerst per mailto:)
+   - Kontaktformular (Versand über FormSubmit, Rückfall auf mailto:)
    ========================================================================= */
 (function () {
   'use strict';
@@ -48,7 +48,7 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* --- Kontaktformular: öffnet das E-Mail-Programm mit vorausgefüllter Nachricht --- */
+  /* --- Kontaktformular: verschickt die Anfrage über FormSubmit (formsubmit.co) --- */
   var form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -72,21 +72,54 @@
       }
 
       var v = function (name) { return (form.elements[name].value || '').trim() || '–'; };
-      var subject = 'Anfrage Erstgespräch – ' + v('betrieb');
-      var body =
-        'Name: ' + v('name') + '\n' +
-        'Betrieb: ' + v('betrieb') + '\n' +
-        'Branche: ' + v('branche') + '\n' +
-        'Telefon: ' + v('telefon') + '\n' +
-        'E-Mail: ' + v('email') + '\n\n' +
-        'Nachricht:\n' + v('nachricht');
+      var button = form.querySelector('button[type=submit]');
+      var mailtoFallback = function () {
+        var body =
+          'Name: ' + v('name') + '\n' +
+          'Betrieb: ' + v('betrieb') + '\n' +
+          'Branche: ' + v('branche') + '\n' +
+          'Telefon: ' + v('telefon') + '\n' +
+          'E-Mail: ' + v('email') + '\n\n' +
+          'Nachricht:\n' + v('nachricht');
+        window.location.href = 'mailto:' + CONTACT_EMAIL +
+          '?subject=' + encodeURIComponent('Anfrage Erstgespräch – ' + v('betrieb')) +
+          '&body=' + encodeURIComponent(body);
+      };
 
-      window.location.href = 'mailto:' + CONTACT_EMAIL +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-
+      button.disabled = true;
       status.style.color = '';
-      status.textContent = 'Ihr E-Mail-Programm wurde geöffnet. Bitte senden Sie die Nachricht dort ab. Falls sich nichts geöffnet hat, schreiben Sie uns direkt an ' + CONTACT_EMAIL + '.';
+      status.textContent = 'Wird gesendet …';
+
+      fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Anfrage Erstgespräch – ' + v('betrieb'),
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: v('email'),
+          _honey: form.elements['_honey'] ? form.elements['_honey'].value : '',
+          Name: v('name'),
+          Betrieb: v('betrieb'),
+          Branche: v('branche'),
+          Telefon: v('telefon'),
+          'E-Mail': v('email'),
+          Nachricht: v('nachricht')
+        })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.d.success) !== 'true') throw new Error('send failed');
+          form.reset();
+          status.style.color = '#067647';
+          status.textContent = 'Vielen Dank! Ihre Anfrage ist bei uns angekommen. Wir melden uns schnellstmöglich bei Ihnen.';
+        })
+        .catch(function () {
+          status.style.color = '#b42318';
+          status.textContent = 'Das Senden hat leider nicht geklappt. Wir öffnen stattdessen Ihr E-Mail-Programm – oder schreiben Sie uns direkt an ' + CONTACT_EMAIL + '.';
+          mailtoFallback();
+        })
+        .then(function () { button.disabled = false; });
     });
   }
 })();
