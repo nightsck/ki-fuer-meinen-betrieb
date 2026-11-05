@@ -10,7 +10,7 @@
   'use strict';
 
   /* E-Mail-Adresse für den mailto:-Rückfall. Hier ändern, falls nötig. */
-  var CONTACT_EMAIL = 'kifuermeinenbetrieb@gmail.com';
+  var CONTACT_EMAIL = 'info@xn--ki-fr-meinen-betrieb-sec.de';
   /* Unser eigener Worker nimmt das Formular an und schickt es per Mail (Brevo, EU). */
   var FORM_URL = 'https://primedetailing-chat.tom-schindler999.workers.dev/api/kontakt';
 
