@@ -45,7 +45,7 @@
         { sys: 'Sonntag, 22:47 Uhr' },
         { bot: 'Guten Abend! Ich bin der digitale Assistent der Autowerkstatt Müller. Wie kann ich Ihnen helfen?' },
         { user: 'Haben Sie samstags geöffnet?' },
-        { bot: 'Ja, samstags sind wir von 9 bis 13 Uhr für Sie da. Montag bis Freitag von 7:30 bis 18 Uhr.' },
+        { bot: 'Ja, samstags sind wir von 9 bis 13 Uhr für Sie da, montags bis freitags von 7:30 bis 18 Uhr.' },
         { user: 'Was kostet ein Ölwechsel beim VW Golf?' },
         { bot: 'Ein Ölwechsel inklusive Ölfilter kostet beim Golf je nach Motor zwischen 89 € und 129 €. Den genauen Preis nennen wir Ihnen nach einem kurzen Blick auf Ihr Fahrzeug.' },
         { user: 'Seit gestern quietscht es beim Bremsen. Ist das schlimm?' },
@@ -72,7 +72,7 @@
         { chips: ['Di · 08:00', 'Di · 14:30', 'Mi · 10:00', 'Do · 07:30'], pick: 2, echo: 'Mittwoch, 10:00 Uhr' },
         { bot: 'Gern. Auf welchen Namen und an welche E-Mail-Adresse darf ich die Bestätigung schicken?' },
         { user: 'Thomas Becker, t.becker@example.de' },
-        { bot: 'Erledigt! Ihr Termin am Mittwoch um 10:00 Uhr ist gebucht. Die Bestätigung ist unterwegs. Bitte bringen Sie die Radschlüssel mit, falls vorhanden.' },
+        { bot: 'Erledigt! Ihr Termin am Mittwoch um 10:00 Uhr ist gebucht. Die Bestätigung ist unterwegs. Falls Ihre Räder Felgenschlösser haben, bringen Sie bitte den Adapter mit.' },
         { card: function () {
             return resultCard({ cls: 'result--calendar', icon: 'i-calendar', label: 'Google Kalender · ' + BETRIEB,
               title: 'Reifenwechsel – Thomas Becker', rows: [['Wann', 'Mittwoch, 10:00 – 10:30 Uhr'], ['Kontakt', 't.becker@example.de']] });
@@ -87,7 +87,7 @@
     anruf: {
       title: 'Telefon-Assistent',
       text: 'Wenn Sie nicht rangehen können, nimmt der KI-Assistent den Anruf nach ein paar Klingeltönen an. Er fragt das Anliegen ab, hält alles fest und schickt Ihnen eine Zusammenfassung zum Zurückrufen.',
-      scenario: 'Herr Müller liegt unter einem Auto, das Telefon klingelt. Der Anrufer braucht dringend neue Winterreifen.',
+      scenario: 'Herr Müller liegt unter einem Auto, als das Telefon klingelt. Der Anrufer braucht dringend neue Winterreifen.',
       device: 'call',
       head: BETRIEB, sub: 'Mobil · 0151 2345678',
       steps: [
@@ -117,7 +117,7 @@
         { bot: 'Schön, dass Sie sich für die Autowerkstatt Müller interessieren! Für welche Stelle möchten Sie sich bewerben?' },
         { chips: ['Kfz-Mechatroniker/in', 'Ausbildung', 'Aushilfe'], pick: 0 },
         { bot: 'Haben Sie eine abgeschlossene Ausbildung als Kfz-Mechatroniker/in?' },
-        { user: 'Ja, seit 2019. Danach 4 Jahre in einem Autohaus.' },
+        { user: 'Ja, abgeschlossen 2019. Danach war ich 4 Jahre in einem Autohaus.' },
         { bot: 'Ab wann könnten Sie bei uns anfangen?' },
         { user: 'Ab dem 1. Februar.' },
         { bot: 'Haben Sie einen Führerschein der Klasse B?' },
@@ -135,7 +135,7 @@
 
   /* ---------- Ab hier: Abspiel-Logik (normalerweise keine Änderung nötig) ---------- */
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SPEED = reduced ? 0.25 : 1;
+  var SPEED = reduced ? 0.25 : 1.5;   // größer = langsamer
 
   var deviceWrap = document.getElementById('demo-device');
   var tabs = document.querySelectorAll('.demo-tab');
@@ -294,17 +294,18 @@
       t.setAttribute('aria-label', isCall ? 'spricht' : 'schreibt');
       t.innerHTML = isCall ? '<i></i><i></i><i></i><i></i><i></i>' : '<i></i><i></i><i></i>';
       append(t);
-      await sleep(Math.min(1700, 600 + step.bot.length * 9), id);
+      await sleep(Math.min(2000, 700 + step.bot.length * 10), id);
       t.remove();
       msg('msg--bot', step.bot).setAttribute('data-who', isCall ? 'KI-Assistent' : '');
-      await sleep(650, id);
+      // Lesezeit: je länger die Nachricht, desto länger die Pause
+      await sleep(800 + step.bot.length * 20, id);
       return;
     }
 
     if (step.user) {
-      await sleep(500, id);
+      await sleep(700, id);
       msg('msg--user', step.user).setAttribute('data-who', isCall ? 'Anrufer' : '');
-      await sleep(450, id);
+      await sleep(700 + step.user.length * 15, id);
       return;
     }
 
