@@ -49,6 +49,22 @@
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* --- Ablauf-Seite: Schritte färben sich ein, sobald man sie erreicht --- */
+  var schritte = document.querySelectorAll('.ablauf-step');
+  if (schritte.length) {
+    var mag = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || mag) {
+      schritte.forEach(function (el) { el.classList.add('is-reached'); });
+    } else {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-reached'); io2.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -35% 0px', threshold: 0.01 });
+      schritte.forEach(function (el) { io2.observe(el); });
+    }
+  }
+
   /* --- Jahr im Footer --- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
