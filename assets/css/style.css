@@ -502,3 +502,75 @@ ul { margin: 0; padding: 0; }
 .pilot { padding: 24px; }
 .pilot .hero-badge { margin-bottom: 14px; }
 .pilot h3 { font-size: 1.35rem; }
+
+/* =========================================================================
+   Ablauf-Seite (ablauf.html)
+   ========================================================================= */
+.visually-hidden-head {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.ablauf-intro { padding-top: 48px; }
+.ablauf-intro h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+.ablauf-intro .section-head { margin-bottom: 28px; }
+.ablauf-facts { list-style: none; display: grid; gap: 12px; }
+@media (min-width: 860px) { .ablauf-facts { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.ablauf-facts li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; color: var(--ink-2); font-size: .95rem; }
+.ablauf-facts .icon { width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
+.ablauf-facts strong { color: var(--ink); }
+
+.ablauf-wrap { max-width: 860px; }
+.ablauf-list { list-style: none; display: grid; gap: 24px; counter-reset: ablauf; }
+.ablauf-step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+@media (min-width: 640px) { .ablauf-step { gap: 24px; } }
+.ablauf-step::before {
+  content: ''; position: absolute; left: 21px; top: 52px; bottom: -28px; width: 2px;
+  background: var(--accent-line); border-radius: 2px;
+}
+.ablauf-step:last-child::before { display: none; }
+.ablauf-num {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 1.05rem;
+  position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--bg-soft);
+}
+.ablauf-body {
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow-sm);
+}
+@media (min-width: 640px) { .ablauf-body { padding: 24px 26px; } }
+.ablauf-body h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.ablauf-body p { color: var(--ink-2); margin: 0; }
+.ablauf-tag {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-size: .78rem; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+}
+.ablauf-frei {
+  text-transform: none; letter-spacing: 0; font-weight: 600; font-size: .78rem;
+  background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: 3px 10px;
+}
+.ablauf-aufwand {
+  display: inline-flex; align-items: flex-start; gap: 8px; margin-top: 16px !important;
+  background: var(--accent-soft); color: var(--accent-strong) !important; border-radius: var(--radius-sm);
+  padding: 8px 12px; font-size: .875rem; font-weight: 500;
+}
+.ablauf-aufwand .icon { width: 17px; height: 17px; flex: none; margin-top: 2px; }
+
+.ablauf-summe { display: grid; gap: 24px; padding: 24px; }
+@media (min-width: 860px) { .ablauf-summe { grid-template-columns: 1.3fr 1fr; gap: 40px; padding: 32px; align-items: center; } }
+.ablauf-summe h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
+.ablauf-summe p { color: var(--ink-2); margin: 0; }
+.ablauf-summe .checklist { margin-bottom: 0; }
+.ablauf-cta { text-align: left; }
+.ablauf-cta .contact-lead { max-width: 46em; margin-bottom: 28px; }
+.ablauf-mehr { margin-top: 28px; }
+
+/* Ablauf auf dem Handy: Nummer sitzt auf der Karte, Karte nutzt die volle Breite */
+@media (max-width: 639px) {
+  .ablauf-list { gap: 20px; }
+  .ablauf-step { grid-template-columns: 1fr; gap: 0; }
+  .ablauf-step::before { display: none; }
+  .ablauf-num { width: 38px; height: 38px; font-size: .98rem; margin-left: 18px; margin-bottom: -19px; }
+  .ablauf-body { padding-top: 30px; }
+  .ablauf-aufwand { display: flex; }
+}

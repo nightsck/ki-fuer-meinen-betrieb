@@ -6,6 +6,7 @@ Statische Website (HTML, CSS, Vanilla-JavaScript). Kein Framework, kein Build-Sc
 
 ```
 index.html            Startseite (alle Abschnitte, Texte direkt hier ändern)
+ablauf.html           Ablauf-Seite: sieben Schritte der Zusammenarbeit
 impressum.html        Impressum (Platzhalter ausfüllen!)
 datenschutz.html      Datenschutzerklärung (Entwurf, Platzhalter ausfüllen!)
 404.html              Fehlerseite
