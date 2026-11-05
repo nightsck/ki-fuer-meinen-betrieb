@@ -146,49 +146,22 @@
     </div>
   </section>
 
-  <!-- ===================== 2. PROBLEME ===================== -->
+  <!-- ===================== 2. PROBLEM + RECHNER ===================== -->
   <section class="section section--soft" id="probleme" aria-labelledby="probleme-title">
-    <div class="container">
-      <div class="section-head reveal">
+    <div class="container rechner-grid">
+      <div class="reveal">
         <span class="eyebrow">Kennen Sie das?</span>
         <h2 id="probleme-title">Im Tagesgeschäft bleibt vieles liegen</h2>
-        <p>Wer mit den Händen arbeitet oder Patienten behandelt, kann nicht nebenbei ans Telefon gehen, E-Mails beantworten und den Kalender pflegen.</p>
-      </div>
-      <div class="grid grid--4">
-        <article class="card problem-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-phone-missed"/></svg></span>
-          <h3>Verpasste Anrufe</h3>
-          <p>Das Telefon klingelt, während Sie beim Kunden sind. Wer niemanden erreicht, ruft oft beim Nächsten an.</p>
-        </article>
-        <article class="card problem-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-calendar-x"/></svg></span>
-          <h3>Terminchaos</h3>
-          <p>Termine per Telefon, Zettel und WhatsApp – Rückfragen kosten Zeit, Doppelbuchungen kosten Nerven.</p>
-        </article>
-        <article class="card problem-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-inbox"/></svg></span>
-          <h3>Unbeantwortete Anfragen</h3>
-          <p>Immer wieder dieselben Fragen zu Preisen und Öffnungszeiten. Abends ist niemand mehr da, der antwortet.</p>
-        </article>
-        <article class="card problem-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-users"/></svg></span>
-          <h3>Bewerbungen bleiben liegen</h3>
-          <p>Gute Fachkräfte sind selten. Wer tagelang keine Antwort bekommt, ist schnell bei einem anderen Betrieb.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===================== 2b. VERLUST-RECHNER ===================== -->
-  <section class="section" id="rechner-bereich" aria-labelledby="rechner-title">
-    <div class="container rechner-grid">
-      <div class="section-head reveal">
-        <span class="eyebrow">Kurz nachgerechnet</span>
-        <h2 id="rechner-title">Was kosten Sie verpasste Anrufe?</h2>
-        <p>Drei Zahlen aus Ihrem Alltag genügen. Schon ein einziger zusätzlicher Auftrag im Monat ist oft mehr wert als ein Monat Bot.</p>
+        <p class="section-lead">Wer mit den Händen arbeitet oder Patienten behandelt, kann nicht nebenbei ans Telefon gehen, E-Mails beantworten und den Kalender pflegen.</p>
+        <ul class="problem-list">
+          <li><svg class="icon"><use href="#i-phone-missed"/></svg><span><strong>Verpasste Anrufe.</strong> Wer niemanden erreicht, ruft beim Nächsten an.</span></li>
+          <li><svg class="icon"><use href="#i-calendar-x"/></svg><span><strong>Terminchaos.</strong> Telefon, Zettel und WhatsApp – Rückfragen kosten Zeit.</span></li>
+          <li><svg class="icon"><use href="#i-inbox"/></svg><span><strong>Immer dieselben Fragen.</strong> Abends ist niemand mehr da, der antwortet.</span></li>
+          <li><svg class="icon"><use href="#i-users"/></svg><span><strong>Bewerbungen bleiben liegen.</strong> Wer tagelang wartet, ist bei einem anderen Betrieb.</span></li>
+        </ul>
       </div>
       <form class="card rechner reveal" id="rechner" onsubmit="return false" aria-label="Verlust-Rechner">
+        <h3 class="rechner-title">Was kosten Sie verpasste Anrufe?</h3>
         <div class="field">
           <label for="r-anrufe">Verpasste Anrufe pro Woche</label>
           <input id="r-anrufe" type="number" inputmode="numeric" min="0" step="1" value="10">
@@ -228,7 +201,6 @@
           <ul class="checklist">
             <li><svg class="icon"><use href="#i-check"/></svg>Beantwortet Fragen zu Öffnungszeiten, Preisen und Leistungen</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Kennt nur Ihre Angaben – erfindet keine Preise</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Leitet schwierige Fälle mit Rückrufnummer an Sie weiter</li>
           </ul>
           <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/anfrage/" target="_blank" rel="noopener">Chat live testen <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="chat">Beispiel ansehen</button></div>
         </article>
@@ -240,9 +212,7 @@
           <p class="benefit">Keine Telefonate mehr, nur um einen Termin abzustimmen.</p>
           <ul class="checklist">
             <li><svg class="icon"><use href="#i-check"/></svg>Zeigt nur wirklich freie Zeiten aus Ihrem Google-Kalender</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Trägt den Termin automatisch ein</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Der Kunde erhält sofort eine Bestätigung per E-Mail</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Dauer und Pausen je Leistung einstellbar</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Trägt den Termin ein und bestätigt sofort per E-Mail</li>
           </ul>
           <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/termin/" target="_blank" rel="noopener">Termin live buchen <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="termin">Beispiel ansehen</button></div>
         </article>
@@ -253,7 +223,6 @@
           <h3>Kein Anruf geht mehr verloren</h3>
           <p class="benefit">Wenn Sie nicht rangehen können, nimmt der KI-Assistent den Anruf nach ein paar Klingeltönen an.</p>
           <ul class="checklist">
-            <li><svg class="icon"><use href="#i-check"/></svg>Nimmt Anrufe freundlich an, wenn Sie keine Hand frei haben</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Fragt das Anliegen ab und hält es fest</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Sie erhalten eine kurze Zusammenfassung zum Zurückrufen</li>
           </ul>
@@ -267,7 +236,6 @@
           <p class="benefit">Bewerber bekommen sofort eine Antwort, und Sie sehen das Wichtigste auf einen Blick.</p>
           <ul class="checklist">
             <li><svg class="icon"><use href="#i-check"/></svg>Nimmt Bewerbungen rund um die Uhr entgegen – auch ohne Anschreiben</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Stellt Ihre Vorab-Fragen (z. B. Führerschein, Eintrittsdatum)</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Fasst jede Bewerbung kurz für den Chef zusammen</li>
           </ul>
           <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/bewerben/" target="_blank" rel="noopener">Bewerbung live testen <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="bewerbung">Beispiel ansehen</button></div>
@@ -283,17 +251,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Live-Demo</span>
         <h2 id="demo-title">So sieht das für Ihre Kunden aus</h2>
-        <p>Unten sehen Sie vorgespielte Gespräche am Beispiel der „Autowerkstatt Müller“. Wer es echt erleben möchte: Alle vier Bots laufen bereits und lassen sich selbst ausprobieren.</p>
-      </div>
-
-      <div class="live-strip reveal">
-        <p><strong>Echt ausprobieren statt zuschauen.</strong> Sie sind Kunde eines Beispielbetriebs: Die Bots antworten wirklich, und Termine landen in einem Demo-Kalender.</p>
-        <div class="live-links">
-          <a href="https://primedetailing.eu/demo/anfrage/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-message"/></svg>Kundenchat</a>
-          <a href="https://primedetailing.eu/demo/termin/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-calendar"/></svg>Terminbuchung</a>
-          <a href="https://primedetailing.eu/demo/telefon/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-phone"/></svg>Mit dem Telefon-Assistenten sprechen</a>
-          <a href="https://primedetailing.eu/demo/bewerben/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-clipboard"/></svg>Bewerbung</a>
-        </div>
+        <p>Vorgespielte Gespräche am Beispiel der „Autowerkstatt Müller“. Die echten Bots probieren Sie oben bei jedem Bot selbst aus.</p>
       </div>
 
       <div class="demo-tabs" role="tablist" aria-label="Bot auswählen">
@@ -399,38 +357,17 @@
     </div>
   </section>
 
-  <!-- ===================== 6. VORTEILE / VERTRAUEN ===================== -->
-  <section class="section" id="vorteile" aria-labelledby="vorteile-title">
+  <!-- ===================== 6. VERTRAUENS-LEISTE ===================== -->
+  <section class="trustbar-section" id="vorteile" aria-label="Worauf Sie sich verlassen können">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Worauf Sie sich verlassen können</span>
-        <h2 id="vorteile-title">Seriös, sicher und persönlich</h2>
-      </div>
-      <div class="grid grid--4">
-        <article class="card trust-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-shield"/></svg></span>
-          <h3>AVV inklusive</h3>
-          <p>Wir erheben nur die Daten, die für die Anfrage nötig sind, und schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung.</p>
-        </article>
-        <article class="card trust-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-server"/></svg></span>
-          <h3>Offen und ehrlich</h3>
-          <p>Wir sagen Ihnen vorab, welche Dienste ein Bot nutzt und wo diese die Daten verarbeiten. Ihre Kunden wissen immer, dass sie mit einer KI sprechen.</p>
-        </article>
-        <article class="card trust-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-headset"/></svg></span>
-          <h3>Persönliche Betreuung</h3>
-          <p>Sie haben einen festen Ansprechpartner, der Ihren Betrieb kennt – keine Hotline, kein Ticketsystem.</p>
-        </article>
-        <article class="card trust-card reveal">
-          <span class="icon-badge"><svg class="icon"><use href="#i-wrench"/></svg></span>
-          <h3>Keine Technik nötig</h3>
-          <p>Sie brauchen weder neue Geräte noch Software. Wir richten alles ein und kümmern uns um Änderungen.</p>
-        </article>
-      </div>
+      <ul class="trustbar reveal">
+        <li><svg class="icon"><use href="#i-shield"/></svg><div><strong>AVV inklusive</strong><span>Vertrag zur Auftragsverarbeitung, bevor Kundendaten laufen.</span></div></li>
+        <li><svg class="icon"><use href="#i-server"/></svg><div><strong>Offen und ehrlich</strong><span>Sie erfahren vorab, welche Dienste der Bot nutzt.</span></div></li>
+        <li><svg class="icon"><use href="#i-headset"/></svg><div><strong>Fester Ansprechpartner</strong><span>Keine Hotline, kein Ticketsystem.</span></div></li>
+        <li><svg class="icon"><use href="#i-wrench"/></svg><div><strong>Keine Technik nötig</strong><span>Wir richten alles ein und pflegen es.</span></div></li>
+      </ul>
     </div>
   </section>
-
 
   <!-- ===================== 6b. WER WIR SIND ===================== -->
   <!-- FOTOS: Sobald es Fotos gibt, assets/img/tom.jpg und assets/img/giosue.jpg ablegen und
