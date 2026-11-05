@@ -346,7 +346,7 @@
   }
 
   function setPlayLabel() {
-    var label = state === 'running' ? 'Läuft …' : state === 'done' ? 'Nochmal abspielen' : 'Demo abspielen';
+    var label = state === 'running' ? 'Läuft …' : state === 'done' ? 'Nochmal abspielen' : 'Beispiel abspielen';
     playBtn.innerHTML = icon(state === 'done' ? 'i-restart' : 'i-play') + label;
     playBtn.disabled = state === 'running';
   }
@@ -398,7 +398,7 @@
   playBtn.addEventListener('click', play);
   restartBtn.addEventListener('click', play);
 
-  /* "Live testen"-Buttons in den Bot-Karten */
+  /* "Beispiel ansehen"-Buttons in den Bot-Karten */
   document.querySelectorAll('[data-demo-open]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       autoStarted = true;

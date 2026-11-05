@@ -3,13 +3,16 @@
    - Header-Schatten beim Scrollen
    - Mobiles Menü
    - Dezentes Einblenden beim Scrollen
-   - Kontaktformular (Versand über FormSubmit, Rückfall auf mailto:)
+   - Kontaktformular (Versand über unseren Cloudflare Worker + Brevo, Rückfall auf mailto:)
+   - Verlust-Rechner
    ========================================================================= */
 (function () {
   'use strict';
 
-  /* E-Mail-Adresse, an die das Formular geht. Hier ändern, falls nötig. */
+  /* E-Mail-Adresse für den mailto:-Rückfall. Hier ändern, falls nötig. */
   var CONTACT_EMAIL = 'kifuermeinenbetrieb@gmail.com';
+  /* Unser eigener Worker nimmt das Formular an und schickt es per Mail (Brevo, EU). */
+  var FORM_URL = 'https://primedetailing-chat.tom-schindler999.workers.dev/api/kontakt';
 
   /* --- Header: feine Linie, sobald gescrollt wird --- */
   var header = document.querySelector('.site-header');
@@ -48,7 +51,7 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* --- Kontaktformular: verschickt die Anfrage über FormSubmit (formsubmit.co) --- */
+  /* --- Kontaktformular: verschickt die Anfrage über unseren Worker --- */
   var form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -90,26 +93,23 @@
       status.style.color = '';
       status.textContent = 'Wird gesendet …';
 
-      fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+      fetch(FORM_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'Anfrage Erstgespräch – ' + v('betrieb'),
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: v('email'),
-          _honey: form.elements['_honey'] ? form.elements['_honey'].value : '',
-          Name: v('name'),
-          Betrieb: v('betrieb'),
-          Branche: v('branche'),
-          Telefon: v('telefon'),
-          'E-Mail': v('email'),
-          Nachricht: v('nachricht')
+          name: v('name'),
+          betrieb: v('betrieb'),
+          branche: form.elements['branche'].value,
+          telefon: form.elements['telefon'].value.trim(),
+          email: v('email'),
+          nachricht: form.elements['nachricht'].value.trim(),
+          einwilligung: form.elements['f-consent'] ? form.elements['f-consent'].checked : document.getElementById('f-consent').checked,
+          _honey: form.elements['_honey'] ? form.elements['_honey'].value : ''
         })
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
-          if (!res.ok || String(res.d.success) !== 'true') throw new Error('send failed');
+          if (!res.ok || res.d.ok !== true) throw new Error('send failed');
           form.reset();
           status.style.color = '#067647';
           status.textContent = 'Vielen Dank! Ihre Anfrage ist bei uns angekommen. Wir melden uns schnellstmöglich bei Ihnen.';
@@ -121,5 +121,20 @@
         })
         .then(function () { button.disabled = false; });
     });
+  }
+
+  /* --- Verlust-Rechner: was verpasste Anrufe im Monat kosten --- */
+  var rechner = document.getElementById('rechner');
+  if (rechner) {
+    var zahl = function (id) { var n = parseFloat(String(document.getElementById(id).value).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+    var euro = function (n) { return Math.round(n).toLocaleString('de-DE') + ' €'; };
+    var rechne = function () {
+      var anrufe = zahl('r-anrufe'), wert = zahl('r-wert'), quote = Math.min(zahl('r-quote'), 100) / 100;
+      var auftraege = anrufe * 4.33 * quote;
+      document.getElementById('r-ergebnis').textContent = euro(auftraege * wert);
+      document.getElementById('r-auftraege').textContent = auftraege.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+    };
+    rechner.addEventListener('input', rechne);
+    rechne();
   }
 })();

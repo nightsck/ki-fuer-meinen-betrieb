@@ -61,6 +61,6 @@ Alternative: Cloudflare Pages (gleiches Prinzip). Dafür müsste aber die Domain
 
 ## Später sinnvoll
 
-- Kontaktformular statt `mailto:` über einen eigenen Cloudflare Worker verschicken (wie beim Termin-Bot), damit Anfragen auch ohne E-Mail-Programm ankommen.
+- Kontaktformular läuft über den Worker `primedetailing-chat` (`/api/kontakt`, Mail über Brevo). Empfänger: Variable `KONTAKT_MAIL` am Worker (Standard Gmail).
 - Echten Kundenchat-Bot der Demo-Werkstatt auf der Seite einbinden.
 - Impressum und Datenschutz rechtlich prüfen lassen.
