@@ -11,6 +11,8 @@
 
   /* E-Mail-Adresse für den mailto:-Rückfall. Hier ändern, falls nötig. */
   var CONTACT_EMAIL = 'info@xn--ki-fr-meinen-betrieb-sec.de';
+  /* Dieselbe Adresse in lesbarer Schreibweise, für Texte auf der Seite. */
+  var CONTACT_EMAIL_TEXT = 'info@ki-für-meinen-betrieb.de';
   /* Unser eigener Worker nimmt das Formular an und schickt es per Mail (Brevo, EU). */
   var FORM_URL = 'https://primedetailing-chat.tom-schindler999.workers.dev/api/kontakt';
 
@@ -116,7 +118,7 @@
         })
         .catch(function () {
           status.style.color = '#b42318';
-          status.textContent = 'Das Senden hat leider nicht geklappt. Wir öffnen stattdessen Ihr E-Mail-Programm – oder schreiben Sie uns direkt an ' + CONTACT_EMAIL + '.';
+          status.textContent = 'Das Senden hat leider nicht geklappt. Wir öffnen stattdessen Ihr E-Mail-Programm. Sie können uns auch direkt an ' + CONTACT_EMAIL_TEXT + ' schreiben.';
           mailtoFallback();
         })
         .then(function () { button.disabled = false; });

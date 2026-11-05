@@ -70,7 +70,7 @@
         { chips: ['Inspektion', 'Reifenwechsel', 'HU / AU', 'Etwas anderes'], pick: 1 },
         { bot: 'Ein Reifenwechsel dauert etwa 30 Minuten. Das sind die nächsten freien Termine:' },
         { chips: ['Di · 08:00', 'Di · 14:30', 'Mi · 10:00', 'Do · 07:30'], pick: 2, echo: 'Mittwoch, 10:00 Uhr' },
-        { bot: 'Gern. Auf welchen Namen und an welche E-Mail-Adresse darf ich die Bestätigung schicken?' },
+        { bot: 'Gern. Auf welchen Namen darf ich buchen, und an welche E-Mail-Adresse soll die Bestätigung gehen?' },
         { user: 'Thomas Becker, t.becker@example.de' },
         { bot: 'Erledigt! Ihr Termin am Mittwoch um 10:00 Uhr ist gebucht. Die Bestätigung ist unterwegs. Falls Ihre Räder Felgenschlösser haben, bringen Sie bitte den Adapter mit.' },
         { card: function () {
@@ -79,7 +79,7 @@
           } },
         { card: function () {
             return resultCard({ icon: 'i-mail', label: 'E-Mail an den Kunden',
-              title: 'Ihre Terminbestätigung', text: 'Guten Tag Herr Becker, Ihr Termin für den Reifenwechsel am Mittwoch um 10:00 Uhr ist bestätigt. Ihre Autowerkstatt Müller' });
+              title: 'Ihre Terminbestätigung', text: 'Guten Tag, Herr Becker! Ihr Termin für den Reifenwechsel am Mittwoch um 10:00 Uhr ist bestätigt. Ihre Autowerkstatt Müller' });
           } }
       ]
     },
