@@ -72,7 +72,8 @@
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="#bots">Unsere Bots</a>
       <a href="#demo">Live-Demo</a>
-      <a href="#ablauf">Ablauf</a>
+      <a href="#pakete">Pakete</a>
+      <a href="#team">Über uns</a>
       <a href="#faq">Fragen</a>
     </nav>
     <a class="btn btn--primary btn--small header-cta" href="#kontakt">Erstgespräch vereinbaren</a>
@@ -84,6 +85,8 @@
     <a href="#bots">Unsere Bots</a>
     <a href="#demo">Live-Demo</a>
     <a href="#ablauf">So funktioniert's</a>
+    <a href="#pakete">Pakete</a>
+    <a href="#team">Über uns</a>
     <a href="#faq">Häufige Fragen</a>
     <a class="btn btn--primary btn--block" href="#kontakt">Erstgespräch vereinbaren</a>
   </nav>
@@ -99,13 +102,13 @@
         <h1 id="hero-title">Ihr Betrieb erreichbar – rund um die Uhr, ohne zusätzliches Personal.</h1>
         <p class="hero-lead">Unsere KI-Bots beantworten Kundenfragen, vergeben Termine, melden sich bei verpassten Anrufen und nehmen Bewerbungen entgegen. Sie arbeiten weiter, wie gewohnt – wir richten alles für Sie ein.</p>
         <div class="hero-actions">
-          <a class="btn btn--primary" href="#demo">Demo ansehen <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--primary" href="#demo">Bots ausprobieren <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="#kontakt">Kostenloses Erstgespräch</a>
         </div>
         <ul class="hero-points">
           <li><svg class="icon"><use href="#i-check"/></svg>Keine Technikkenntnisse nötig</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>DSGVO-konform, Server in der EU</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Persönlicher Ansprechpartner</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Vertrag zur Auftragsverarbeitung (AVV) inklusive</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Persönlich aus dem Schwarzwald</li>
         </ul>
       </div>
 
@@ -175,6 +178,38 @@
     </div>
   </section>
 
+
+  <!-- ===================== 2b. VERLUST-RECHNER ===================== -->
+  <section class="section" id="rechner-bereich" aria-labelledby="rechner-title">
+    <div class="container rechner-grid">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kurz nachgerechnet</span>
+        <h2 id="rechner-title">Was kosten Sie verpasste Anrufe?</h2>
+        <p>Drei Zahlen aus Ihrem Alltag genügen. Schon ein einziger zusätzlicher Auftrag im Monat ist oft mehr wert als ein Monat Bot.</p>
+      </div>
+      <form class="card rechner reveal" id="rechner" onsubmit="return false" aria-label="Verlust-Rechner">
+        <div class="field">
+          <label for="r-anrufe">Verpasste Anrufe pro Woche</label>
+          <input id="r-anrufe" type="number" inputmode="numeric" min="0" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="r-wert">Durchschnittlicher Auftragswert in €</label>
+          <input id="r-wert" type="number" inputmode="numeric" min="0" step="10" value="250">
+        </div>
+        <div class="field">
+          <label for="r-quote">Davon wäre ein Auftrag geworden, in %</label>
+          <input id="r-quote" type="number" inputmode="numeric" min="0" max="100" step="5" value="20">
+        </div>
+        <div class="rechner-out" aria-live="polite">
+          <span>Entgangener Umsatz pro Monat</span>
+          <strong id="r-ergebnis">–</strong>
+          <small>das sind etwa <b id="r-auftraege">–</b> Aufträge im Monat</small>
+        </div>
+        <p class="rechner-hint">Grobe Schätzung mit 4,33 Wochen pro Monat. Die Rechnung läuft nur in Ihrem Browser, es wird nichts übertragen.</p>
+      </form>
+    </div>
+  </section>
+
   <!-- ===================== 3. UNSERE BOTS ===================== -->
   <section class="section" id="bots" aria-labelledby="bots-title">
     <div class="container">
@@ -194,7 +229,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg>Kennt nur Ihre Angaben – erfindet keine Preise</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Leitet schwierige Fälle mit Rückrufnummer an Sie weiter</li>
           </ul>
-          <button class="btn btn--ghost" type="button" data-demo-open="chat">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/anfrage/" target="_blank" rel="noopener">Live ausprobieren <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="chat">Beispiel ansehen</button></div>
         </article>
 
         <article class="card bot-card reveal">
@@ -208,7 +243,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg>Kunde erhält sofort eine Bestätigung per E-Mail</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Dauer und Pausen je Leistung einstellbar</li>
           </ul>
-          <button class="btn btn--ghost" type="button" data-demo-open="termin">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/termin/" target="_blank" rel="noopener">Live Termin buchen <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="termin">Beispiel ansehen</button></div>
         </article>
 
         <article class="card bot-card reveal">
@@ -221,7 +256,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg>Fragt das Anliegen ab und hält es fest</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Sie erhalten eine kurze Zusammenfassung zum Zurückrufen</li>
           </ul>
-          <button class="btn btn--ghost" type="button" data-demo-open="anruf">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/telefon/" target="_blank" rel="noopener">Live anrufen (im Browser) <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="anruf">Beispiel ansehen</button></div>
         </article>
 
         <article class="card bot-card reveal">
@@ -234,7 +269,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg>Stellt Ihre Vorab-Fragen (z. B. Führerschein, Eintrittsdatum)</li>
             <li><svg class="icon"><use href="#i-check"/></svg>Fasst jede Bewerbung kurz für den Chef zusammen</li>
           </ul>
-          <button class="btn btn--ghost" type="button" data-demo-open="bewerbung">Live testen <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="bot-actions"><a class="btn btn--primary btn--small" href="https://primedetailing.eu/demo/bewerben/" target="_blank" rel="noopener">Live bewerben <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn--ghost btn--small" type="button" data-demo-open="bewerbung">Beispiel ansehen</button></div>
         </article>
       </div>
     </div>
@@ -247,7 +282,17 @@
       <div class="section-head reveal">
         <span class="eyebrow">Live-Demo</span>
         <h2 id="demo-title">So sieht das für Ihre Kunden aus</h2>
-        <p>Am Beispiel der „Autowerkstatt Müller“. Wählen Sie einen Bot und sehen Sie zu, wie ein typisches Gespräch abläuft.</p>
+        <p>Unten sehen Sie vorgespielte Beispielgespräche am Beispiel der „Autowerkstatt Müller“. Wer es echt erleben will: Alle vier Bots laufen bereits und lassen sich selbst ausprobieren.</p>
+      </div>
+
+      <div class="live-strip reveal">
+        <p><strong>Echt ausprobieren statt zuschauen.</strong> Sie sind Kunde eines Beispielbetriebs, die Bots antworten wirklich, Termine landen in einem Demo-Kalender.</p>
+        <div class="live-links">
+          <a href="https://primedetailing.eu/demo/anfrage/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-message"/></svg>Kundenchat</a>
+          <a href="https://primedetailing.eu/demo/termin/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-calendar"/></svg>Terminbuchung</a>
+          <a href="https://primedetailing.eu/demo/telefon/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-phone"/></svg>Telefon-Assistent sprechen</a>
+          <a href="https://primedetailing.eu/demo/bewerben/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-clipboard"/></svg>Bewerbung</a>
+        </div>
       </div>
 
       <div class="demo-tabs" role="tablist" aria-label="Bot auswählen">
@@ -263,7 +308,7 @@
           <p id="demo-text"></p>
           <div class="demo-scenario"><strong>Die Situation</strong><span id="demo-scenario"></span></div>
           <div class="demo-controls">
-            <button class="btn btn--primary btn--small" type="button" id="demo-play"><svg class="icon"><use href="#i-play"/></svg>Demo abspielen</button>
+            <button class="btn btn--primary btn--small" type="button" id="demo-play"><svg class="icon"><use href="#i-play"/></svg>Beispiel abspielen</button>
             <button class="btn btn--ghost btn--small" type="button" id="demo-restart"><svg class="icon"><use href="#i-restart"/></svg>Neu starten</button>
           </div>
           <p class="demo-note">Vorgespielte Beispieldialoge. Im echten Einsatz antwortet der Bot frei auf die Fragen Ihrer Kunden – auf Grundlage Ihrer Angaben.</p>
@@ -294,7 +339,7 @@
           <span class="step-num">2</span>
           <h3>Einrichtung durch uns</h3>
           <p>Wir richten den Bot mit Ihren Leistungen, Preisen und Zeiten ein, verbinden Kalender und Website und testen alles gemeinsam mit Ihnen.</p>
-          <span class="meta"><svg class="icon"><use href="#i-wrench"/></svg>in der Regel <span class="placeholder">[X] Werktage</span></span>
+          <span class="meta"><svg class="icon"><use href="#i-wrench"/></svg>Starttermin legen wir gemeinsam fest</span>
         </li>
         <li class="card step reveal">
           <span class="step-num">3</span>
@@ -306,8 +351,54 @@
     </div>
   </section>
 
+
+  <!-- ===================== 5b. PAKETE ===================== -->
+  <section class="section section--soft" id="pakete" aria-labelledby="pakete-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pakete</span>
+        <h2 id="pakete-title">Klein anfangen, bei Bedarf erweitern</h2>
+        <p>Preise auf Anfrage: Nach dem Erstgespräch bekommen Sie ein festes Angebot für Ihren Betrieb.</p>
+      </div>
+      <div class="grid grid--3 pakete">
+        <article class="card paket reveal">
+          <p class="bot-tag">Einzel-Bot</p>
+          <h3>Ein Helfer für die größte Baustelle</h3>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Ein Bot nach Wahl: Chat, Termine, Telefon oder Bewerbungen</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Einrichtung mit Ihren Leistungen und Zeiten</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Betreuung und Änderungen inklusive</li>
+          </ul>
+        </article>
+        <article class="card paket paket--hervor reveal">
+          <p class="bot-tag">Erreichbarkeit</p>
+          <h3>Kein Kunde geht mehr verloren</h3>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Kundenchat auf der Website</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Telefon-Assistent mit monatlichem Minutenkontingent</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Terminbuchung direkt in Ihren Kalender</li>
+          </ul>
+        </article>
+        <article class="card paket reveal">
+          <p class="bot-tag">Komplett</p>
+          <h3>Alle vier Bots aus einer Hand</h3>
+          <ul class="checklist">
+            <li><svg class="icon"><use href="#i-check"/></svg>Chat, Termine, Telefon und Bewerbungen</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Abgestimmt auf einen Ansprechpartner, ein Kalender</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Bevorzugte Betreuung bei Änderungen</li>
+          </ul>
+        </article>
+      </div>
+      <div class="laufzeit reveal">
+        <div><strong>Feste Laufzeit</strong><span>12 oder 24 Monate, dafür günstigere Einrichtung</span></div>
+        <div><strong>Monatlich kündbar</strong><span>volle Flexibilität, etwas höhere Einrichtung</span></div>
+        <a class="btn btn--primary" href="#kontakt">Angebot anfragen <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== 6. VORTEILE / VERTRAUEN ===================== -->
-  <section class="section section--soft" id="vorteile" aria-labelledby="vorteile-title">
+  <section class="section" id="vorteile" aria-labelledby="vorteile-title">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Worauf Sie sich verlassen können</span>
@@ -316,13 +407,13 @@
       <div class="grid grid--4">
         <article class="card trust-card reveal">
           <span class="icon-badge"><svg class="icon"><use href="#i-shield"/></svg></span>
-          <h3>DSGVO-konform</h3>
+          <h3>AVV inklusive</h3>
           <p>Wir erheben nur die Daten, die für die Anfrage nötig sind, und schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung.</p>
         </article>
         <article class="card trust-card reveal">
           <span class="icon-badge"><svg class="icon"><use href="#i-server"/></svg></span>
-          <h3>Server in der EU</h3>
-          <p>Die Daten Ihrer Kunden werden auf Servern innerhalb der Europäischen Union verarbeitet.</p>
+          <h3>Offen bei den Diensten</h3>
+          <p>Wir sagen Ihnen vorab, welche Dienste ein Bot nutzt und wo sie Daten verarbeiten. Ihre Kunden wissen immer, dass sie mit einer KI sprechen.</p>
         </article>
         <article class="card trust-card reveal">
           <span class="icon-badge"><svg class="icon"><use href="#i-headset"/></svg></span>
@@ -338,6 +429,35 @@
     </div>
   </section>
 
+
+  <!-- ===================== 6b. WER WIR SIND ===================== -->
+  <!-- FOTOS: Sobald es Fotos gibt, assets/img/tom.jpg und assets/img/giosue.jpg ablegen und
+       <span class="avatar">TS</span> ersetzen durch <img class="avatar" src="assets/img/tom.jpg" alt="Tom Schindler" width="96" height="96"> -->
+  <section class="section section--soft" id="team" aria-labelledby="team-title">
+    <div class="container team-grid">
+      <div class="reveal">
+        <span class="eyebrow">Wer wir sind</span>
+        <h2 id="team-title">Zwei Gründer aus dem Schwarzwald</h2>
+        <p class="team-lead">Hinter „KI für meinen Betrieb“ stehen Tom Schindler und Giosuè Canobbio aus Hardt. Wir kennen kleine Betriebe aus der Region und wissen, dass dort niemand Zeit für Technik hat. Deshalb richten wir alles selbst ein und bleiben Ihr fester Ansprechpartner, am Telefon oder gern auch vor Ort.</p>
+        <div class="team">
+          <figure class="person"><span class="avatar" aria-hidden="true">TS</span><figcaption><strong>Tom Schindler</strong><span>Mitgründer</span></figcaption></figure>
+          <figure class="person"><span class="avatar" aria-hidden="true">GC</span><figcaption><strong>Giosuè Canobbio</strong><span>Mitgründer</span></figcaption></figure>
+        </div>
+      </div>
+      <aside class="card pilot reveal" aria-labelledby="pilot-title">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Wir starten gerade</span>
+        <h3 id="pilot-title">Pilotbetriebe gesucht</h3>
+        <p>Für unsere ersten Kunden suchen wir drei Betriebe aus der Region, die wir besonders eng begleiten, zu Sonderkonditionen.</p>
+        <ul class="checklist">
+          <li><svg class="icon"><use href="#i-check"/></svg>Erst testen, dann entscheiden: Testversion mit den Daten Ihres Betriebs</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Direkter Draht zu uns beiden</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Ihre Wünsche fließen in die Bots ein</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#kontakt">Als Pilotbetrieb melden</a>
+      </aside>
+    </div>
+  </section>
+
   <!-- ===================== 7. FAQ ===================== -->
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="container faq-wrap">
@@ -350,17 +470,16 @@
         <details class="faq-item">
           <summary>Was kostet ein Bot?<svg class="icon"><use href="#i-chevron"/></svg></summary>
           <div class="answer">
-            <!-- PREIS-PLATZHALTER: hier Ihre Preise eintragen -->
-            <p>Die Einrichtung kostet einmalig <span class="placeholder">[Preis Einrichtung] €</span>, der laufende Betrieb inklusive Betreuung <span class="placeholder">[Preis] € pro Monat</span>. Den genauen Preis besprechen wir im Erstgespräch – abhängig davon, welche Bots Sie nutzen möchten.</p>
+            <p>Die Preise nennen wir auf Anfrage, weil sie davon abhängen, welche Bots Sie nutzen und wie viel bei Ihnen los ist. Es gibt eine einmalige Einrichtung und einen monatlichen Betrag inklusive Betreuung. Nach dem Erstgespräch bekommen Sie ein festes Angebot, ohne versteckte Kosten.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary>Wie lange dauert die Einrichtung?<svg class="icon"><use href="#i-chevron"/></svg></summary>
-          <div class="answer"><p>In der Regel ist Ihr Bot innerhalb von <span class="placeholder">[X] Werktagen</span> einsatzbereit. Von Ihnen brauchen wir dafür nur ein Gespräch und Ihre Angaben zu Leistungen, Preisen und Zeiten.</p></div>
+          <div class="answer"><p>Das hängt vom Bot und von Ihren Abläufen ab. Im Erstgespräch nennen wir Ihnen einen festen Starttermin. Von Ihnen brauchen wir dafür nur ein Gespräch und Ihre Angaben zu Leistungen, Preisen und Zeiten.</p></div>
         </details>
         <details class="faq-item">
           <summary>Ist das datenschutzkonform?<svg class="icon"><use href="#i-chevron"/></svg></summary>
-          <div class="answer"><p>Ja. Wir verarbeiten nur die Daten, die für die jeweilige Anfrage nötig sind, nutzen Server in der EU und schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung (AVV). Ihre Kunden werden im Chat transparent darauf hingewiesen, dass sie mit einem Bot schreiben.</p></div>
+          <div class="answer"><p>Wir verarbeiten nur die Daten, die für die jeweilige Anfrage nötig sind, und schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung (AVV). Vorab erfahren Sie, welche Dienste der Bot nutzt (z. B. Sprach-KI, Kalender, E-Mail-Versand) und wo diese Daten verarbeiten. Ihre Kunden werden zu Beginn darauf hingewiesen, dass sie mit einer KI sprechen, und Daten werden nur mit Zustimmung gespeichert.</p></div>
         </details>
         <details class="faq-item">
           <summary>Passt das zu meinem Betrieb?<svg class="icon"><use href="#i-chevron"/></svg></summary>
@@ -376,11 +495,19 @@
         </details>
         <details class="faq-item">
           <summary>Kann ich den Bot vorher ausprobieren?<svg class="icon"><use href="#i-chevron"/></svg></summary>
-          <div class="answer"><p>Ja. Oben auf dieser Seite sehen Sie bereits Beispiele. Nach dem Erstgespräch richten wir Ihnen gern eine Testversion mit den Daten Ihres Betriebs ein, bevor Sie sich entscheiden.</p></div>
+          <div class="answer"><p>Ja. Oben auf dieser Seite können Sie alle vier Bots an einem Beispielbetrieb selbst ausprobieren. Nach dem Erstgespräch richten wir Ihnen gern eine Testversion mit den Daten Ihres Betriebs ein, bevor Sie sich entscheiden.</p></div>
         </details>
         <details class="faq-item">
           <summary>Bin ich lange vertraglich gebunden?<svg class="icon"><use href="#i-chevron"/></svg></summary>
-          <div class="answer"><p><span class="placeholder">[Vertragslaufzeit / Kündigungsfrist eintragen, z. B. „Nein, monatlich kündbar.“]</span></p></div>
+          <div class="answer"><p>Sie haben die Wahl: eine feste Laufzeit von 12 oder 24 Monaten mit günstigerer Einrichtung, oder monatlich kündbar mit etwas höherer Einrichtung. Welche Variante besser passt, besprechen wir im Erstgespräch.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Mit welchen Programmen funktioniert das?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Fertig angebunden ist heute der Google Kalender; Termine, Anfragen und Zusammenfassungen kommen außerdem per E-Mail. Der Chat lässt sich in jede Website einbauen, der Telefon-Assistent funktioniert mit einer normalen Rufumleitung. Sie nutzen Outlook, eine eigene Telefonanlage oder eine Branchensoftware? Sagen Sie es uns im Erstgespräch, wir prüfen ehrlich, ob und wie es geht.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Wir sind eine Praxis. Was ist mit Gesundheitsdaten?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <div class="answer"><p>Für Praxen richten wir die Bots so ein, dass sie keine Diagnosen, Befunde oder Beschwerden im Detail abfragen. Sie vergeben Termine, beantworten organisatorische Fragen und nehmen Rückrufwünsche auf. Alles Medizinische bleibt beim Praxisteam. Die Einzelheiten halten wir im Vertrag zur Auftragsverarbeitung fest.</p></div>
         </details>
       </div>
     </div>
@@ -394,13 +521,15 @@
         <h2 id="kontakt-title">Lassen Sie uns über Ihren Betrieb sprechen</h2>
         <p class="contact-lead">In 30 Minuten klären wir, wo ein Bot Ihnen Arbeit abnimmt – und wo nicht. Unverbindlich und ohne Verkaufsdruck.</p>
         <ul class="contact-list">
-          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:kifuermeinenbetrieb@gmail.com">kifuermeinenbetrieb@gmail.com</a></li>
-          <li><svg class="icon"><use href="#i-phone"/></svg><span class="placeholder">[Telefonnummer]</span></li>
+          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:kifuermeinenbetrieb@gmail.com" data-kontakt-mail>kifuermeinenbetrieb@gmail.com</a></li>
+          <!-- TELEFON/WHATSAPP: sobald es eine Nummer gibt, hier einfügen:
+          <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+49...">0... ...</a></li>
+          -->
           <li><svg class="icon"><use href="#i-clock"/></svg>Antwort in der Regel innerhalb eines Werktags</li>
         </ul>
       </div>
 
-      <!-- Formular: wird über FormSubmit (formsubmit.co) verschickt, siehe assets/js/main.js. -->
+      <!-- Formular: geht an unseren Cloudflare Worker (/api/kontakt) und per Brevo als Mail an uns, siehe assets/js/main.js. -->
       <form class="form-card reveal" id="contact-form" novalidate>
         <div class="form-grid">
           <div class="field">
@@ -438,7 +567,7 @@
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <label class="form-consent full">
             <input type="checkbox" id="f-consent" required>
-            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet und dafür über den Formular-Dienst FormSubmit an uns übermittelt werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet und dafür per E-Mail an uns übermittelt werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
           </label>
           <div class="full">
             <button class="btn btn--primary btn--block" type="submit">Erstgespräch vereinbaren <svg class="icon"><use href="#i-send"/></svg></button>
@@ -454,7 +583,7 @@
 <!-- ===================== 9. FOOTER ===================== -->
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div>© <span id="year">2026</span> KI für meinen Betrieb · <a href="mailto:kifuermeinenbetrieb@gmail.com">kifuermeinenbetrieb@gmail.com</a></div>
+    <div>© <span id="year">2026</span> KI für meinen Betrieb · <a href="mailto:kifuermeinenbetrieb@gmail.com" data-kontakt-mail>kifuermeinenbetrieb@gmail.com</a></div>
     <ul class="footer-links">
       <li><a href="impressum.html">Impressum</a></li>
       <li><a href="datenschutz.html">Datenschutz</a></li>
