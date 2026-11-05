@@ -510,67 +510,170 @@ ul { margin: 0; padding: 0; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.ablauf-intro { padding-top: 48px; }
-.ablauf-intro h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
-.ablauf-intro .section-head { margin-bottom: 28px; }
-.ablauf-facts { list-style: none; display: grid; gap: 12px; }
-@media (min-width: 860px) { .ablauf-facts { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-.ablauf-facts li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; color: var(--ink-2); font-size: .95rem; }
-.ablauf-facts .icon { width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
-.ablauf-facts strong { color: var(--ink); }
 
-.ablauf-wrap { max-width: 860px; }
-.ablauf-list { list-style: none; display: grid; gap: 24px; counter-reset: ablauf; }
-.ablauf-step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
-@media (min-width: 640px) { .ablauf-step { gap: 24px; } }
+/* --- Dunkler Kopfbereich --- */
+.ablauf-hero {
+  background: var(--bg-dark); color: #c9d5db;
+  padding: 52px 0 60px; position: relative; overflow: hidden;
+}
+@media (min-width: 900px) { .ablauf-hero { padding: 80px 0 72px; } }
+.ablauf-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 85% 10%, #000 5%, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 70% at 85% 10%, #000 5%, transparent 70%);
+}
+.ablauf-hero .container { position: relative; }
+.ablauf-hero .eyebrow { color: #8fc3cf; }
+.ablauf-hero h1 { color: #fff; font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: .35em; }
+.ablauf-lead { font-size: 1.08rem; color: #c9d5db; max-width: 48ch; margin: 0; }
+
+.ablauf-facts { list-style: none; display: grid; gap: 10px; margin-top: 32px; }
+@media (min-width: 820px) { .ablauf-facts { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+.ablauf-facts li {
+  display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start;
+  background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-sm); padding: 14px 16px; font-size: .9rem; line-height: 1.45;
+}
+.ablauf-facts .icon { width: 20px; height: 20px; color: #8fc3cf; margin-top: 1px; }
+.ablauf-facts strong { color: #fff; display: block; margin-bottom: 2px; }
+
+/* Mini-Zeitleiste als Vorschau */
+.ablauf-rail { display: none; margin-top: 44px; }
+@media (min-width: 900px) { .ablauf-rail { display: block; } }
+.ablauf-rail ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); }
+.ablauf-rail li {
+  position: relative; padding: 20px 12px 0 0; font-size: .78rem; color: #9fb3bd;
+  letter-spacing: .02em;
+}
+.ablauf-rail li::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px;
+  border-radius: 50%; background: #8fc3cf; box-shadow: 0 0 0 4px rgba(143,195,207,.15);
+}
+.ablauf-rail li::after {
+  content: ""; position: absolute; top: 4px; left: 14px; right: 4px; height: 2px;
+  background: rgba(143,195,207,.28);
+}
+.ablauf-rail li:last-child::after { display: none; }
+
+/* --- Die Schritte --- */
+.ablauf-wrap { max-width: 880px; }
+.ablauf-section { padding-top: 56px; }
+.ablauf-list { list-style: none; display: grid; gap: 26px; }
+.ablauf-step { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 20px; align-items: start; }
 .ablauf-step::before {
-  content: ''; position: absolute; left: 21px; top: 52px; bottom: -28px; width: 2px;
-  background: var(--accent-line); border-radius: 2px;
+  content: ""; position: absolute; left: 25px; top: 60px; bottom: -32px; width: 2px;
+  background: var(--line); border-radius: 2px; transition: background-color .6s ease;
 }
 .ablauf-step:last-child::before { display: none; }
+.ablauf-step.is-reached::before { background: var(--accent-line); }
+
 .ablauf-num {
-  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent); color: #fff; font-weight: 700; font-size: 1.05rem;
-  position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--bg-soft);
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; border: 2px solid var(--accent-line); color: var(--accent);
+  font-weight: 700; font-size: 1.1rem; position: relative; z-index: 1;
+  box-shadow: 0 0 0 5px var(--bg-soft);
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease, transform .4s ease;
 }
+.ablauf-step.is-reached .ablauf-num { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.05); }
+
 .ablauf-body {
-  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 20px; box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden; background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; box-shadow: var(--shadow-sm);
+  transition: box-shadow .4s ease, border-color .4s ease;
 }
-@media (min-width: 640px) { .ablauf-body { padding: 24px 26px; } }
-.ablauf-body h3 { font-size: 1.2rem; margin-bottom: 8px; }
+@media (min-width: 640px) { .ablauf-body { padding: 26px 28px; } }
+.ablauf-step.is-reached .ablauf-body { box-shadow: var(--shadow); border-color: var(--accent-line); }
+.ablauf-body > * { position: relative; z-index: 1; }
+.ablauf-ghost {
+  position: absolute; right: 14px; top: -18px; z-index: 0;
+  font-size: 6.5rem; font-weight: 700; line-height: 1; letter-spacing: -.04em;
+  color: var(--accent-soft); opacity: .8; pointer-events: none; user-select: none;
+}
+.ablauf-body h3 { font-size: 1.22rem; margin-bottom: 8px; }
 .ablauf-body p { color: var(--ink-2); margin: 0; }
+
+.ablauf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.ablauf-head .icon-badge { margin: 0; width: 42px; height: 42px; border-radius: 11px; flex: none; }
 .ablauf-tag {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   font-size: .78rem; font-weight: 600; color: var(--muted);
-  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: .06em; margin: 0 !important;
 }
-.ablauf-frei {
-  text-transform: none; letter-spacing: 0; font-weight: 600; font-size: .78rem;
-  background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: 3px 10px;
+.ablauf-frei, .ablauf-live {
+  text-transform: none; letter-spacing: 0; font-size: .76rem; font-weight: 600;
+  border-radius: 999px; padding: 3px 10px;
+  background: var(--ok-soft); color: var(--ok);
+}
+.ablauf-live { display: inline-flex; align-items: center; gap: 6px; }
+.ablauf-live::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(29,115,71,.18);
 }
 .ablauf-aufwand {
-  display: inline-flex; align-items: flex-start; gap: 8px; margin-top: 16px !important;
-  background: var(--accent-soft); color: var(--accent-strong) !important; border-radius: var(--radius-sm);
-  padding: 8px 12px; font-size: .875rem; font-weight: 500;
+  display: inline-flex; align-items: flex-start; gap: 8px; margin-top: 18px !important;
+  background: var(--accent-soft); color: var(--accent-strong) !important;
+  border-radius: var(--radius-sm); padding: 9px 13px; font-size: .875rem; font-weight: 500;
 }
 .ablauf-aufwand .icon { width: 17px; height: 17px; flex: none; margin-top: 2px; }
 
-.ablauf-summe { display: grid; gap: 24px; padding: 24px; }
-@media (min-width: 860px) { .ablauf-summe { grid-template-columns: 1.3fr 1fr; gap: 40px; padding: 32px; align-items: center; } }
-.ablauf-summe h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
-.ablauf-summe p { color: var(--ink-2); margin: 0; }
+/* Was wir anbinden (Schritt 4) */
+.ablauf-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ablauf-chips li {
+  display: inline-flex; align-items: center; gap: 7px; font-size: .85rem; font-weight: 500;
+  color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 13px;
+}
+.ablauf-chips .icon { width: 16px; height: 16px; color: var(--accent); }
+
+/* Kleine Chat-Vorschau (Schritt 5) */
+.ablauf-chat { display: grid; gap: 8px; margin-top: 16px; justify-items: start; }
+.ablauf-bubble {
+  max-width: 85%; font-size: .875rem; line-height: 1.45; padding: 10px 14px;
+  border-radius: 14px;
+}
+.ablauf-bubble--user { background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); border-bottom-left-radius: 4px; }
+.ablauf-bubble--bot { background: var(--accent); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+
+/* --- Zusammenfassung --- */
+.ablauf-summe {
+  background: var(--bg-dark); color: #c9d5db; border-radius: var(--radius);
+  padding: 28px; display: grid; gap: 24px; position: relative; overflow: hidden;
+}
+@media (min-width: 820px) { .ablauf-summe { grid-template-columns: auto 1fr; gap: 48px; padding: 40px; align-items: center; } }
+.ablauf-summe::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(420px 220px at 12% 0%, rgba(143,195,207,.16), transparent 70%);
+}
+.ablauf-summe > * { position: relative; }
+.ablauf-summe h2 { color: #fff; font-size: clamp(1.4rem, 3.5vw, 1.95rem); }
+.ablauf-summe p { color: #c9d5db; margin: 0 0 20px; }
 .ablauf-summe .checklist { margin-bottom: 0; }
-.ablauf-cta { text-align: left; }
+.ablauf-summe .checklist li { color: #c9d5db; font-size: .92rem; }
+.ablauf-summe .checklist .icon { color: #8fc3cf; }
+.ablauf-zahl {
+  font-size: clamp(3.2rem, 11vw, 4.8rem); font-weight: 700; color: #fff;
+  line-height: .95; letter-spacing: -.03em; white-space: nowrap;
+}
+.ablauf-zahl span {
+  display: block; font-size: .8rem; font-weight: 600; color: #8fc3cf;
+  letter-spacing: .08em; text-transform: uppercase; margin-top: 12px; white-space: normal;
+}
+
 .ablauf-cta .contact-lead { max-width: 46em; margin-bottom: 28px; }
 .ablauf-mehr { margin-top: 28px; }
 
-/* Ablauf auf dem Handy: Nummer sitzt auf der Karte, Karte nutzt die volle Breite */
+/* --- Handy: Nummer sitzt auf der Karte, Karte nutzt die volle Breite --- */
 @media (max-width: 639px) {
   .ablauf-list { gap: 20px; }
   .ablauf-step { grid-template-columns: 1fr; gap: 0; }
   .ablauf-step::before { display: none; }
-  .ablauf-num { width: 38px; height: 38px; font-size: .98rem; margin-left: 18px; margin-bottom: -19px; }
-  .ablauf-body { padding-top: 30px; }
+  .ablauf-num { width: 40px; height: 40px; font-size: 1rem; margin-left: 18px; margin-bottom: -20px; }
+  .ablauf-body { padding-top: 32px; }
+  .ablauf-ghost { font-size: 4.6rem; top: -8px; right: 10px; }
   .ablauf-aufwand { display: flex; }
+  .ablauf-bubble { max-width: 100%; }
 }
