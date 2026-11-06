@@ -17,7 +17,7 @@ assets/css/style.css  Gestaltung – Farben ganz oben unter „Design-Variablen�
 assets/js/main.js     Menü, Scroll-Effekte, Kontaktformular (E-Mail-Adresse oben im Code)
 assets/js/demos.js    Die vier Demo-Gespräche – Texte im Objekt DEMOS ändern
 assets/fonts/         Schrift Inter, lokal eingebunden (kein Google Fonts → DSGVO-freundlich)
-assets/img/           favicon.svg, og-image.png (Vorschaubild beim Teilen)
+assets/img/           logo-mark.svg, favicon.svg, apple-touch-icon.png, og-image.png (Vorschaubild beim Teilen)
 ```
 
 ## Vor dem Livegang ausfüllen
@@ -27,7 +27,7 @@ Alle Stellen sind auf der Seite **gelb markiert** (CSS-Klasse `placeholder`). Su
 - `impressum.html`: Name, Anschrift, Telefon, Umsatzsteuer/Kleinunternehmer, ggf. GbR mit beiden Gesellschaftern
 - `datenschutz.html`: Name/Anschrift, Hoster, Aufsichtsbehörde, Datum
 - `index.html`: Preise (FAQ), Einrichtungsdauer (2×), Vertragslaufzeit, Telefonnummer
-- Logo: im Header steht ein „KI“-Kästchen. Eigenes Logo als `assets/img/logo.svg` ablegen und den Kommentar `LOGO-PLATZHALTER` befolgen.
+- Logo: Bildmarke in `assets/img/logo-mark.svg` (gleich wie `favicon.svg`), Entwurf in Figma „KI für meinen Betrieb – Logo“.
 
 ## Lokal ansehen
 
