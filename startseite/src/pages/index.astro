@@ -1,0 +1,130 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import DemoStage from '../components/demo/DemoStage';
+import { DEMO_BRANCHEN } from '../data/demoScenes';
+
+const branche = 'autohaus' as const;
+const config = DEMO_BRANCHEN[branche];
+
+// Welche Autofotos liegen wirklich in public/? Fehlende werden als neutrale Fläche gezeigt.
+const publicDir = path.resolve('public');
+const availableImages = config.site.listing
+  .map((c) => c.image)
+  .filter((src) => fs.existsSync(path.join(publicDir, src)));
+
+const MAIL = 'info@xn--ki-fr-meinen-betrieb-sec.de';
+const MAIL_TEXT = 'info@ki-für-meinen-betrieb.de';
+
+const steps = [
+  { n: '1', title: 'Kunde schreibt', text: 'Auf Ihrer Website, abends, am Wochenende oder während Sie unter dem Auto liegen.' },
+  { n: '2', title: 'Sarah antwortet sofort', text: 'Freundlich, mit Ihren Preisen, Zeiten und Fahrzeugen. Sie bucht Termine und nimmt Rückrufe auf.' },
+  { n: '3', title: 'Sie bekommen es aufs Handy', text: 'Jede Anfrage landet sofort als Benachrichtigung bei Ihnen. Nichts geht mehr verloren.' },
+];
+---
+<Base
+  title="KI für meinen Betrieb – Ihr Betrieb erreichbar, rund um die Uhr"
+  description="Wir richten KI-Assistenten für kleine und mittlere Betriebe ein: Kundenchat, Terminbuchung und Rückrufe, rund um die Uhr. Sehen Sie live, wie das für Ihre Kunden aussieht."
+>
+  <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-marke focus:px-4 focus:py-2 focus:text-white">Zum Inhalt springen</a>
+
+  <header class="sticky top-0 z-40 border-b border-linie/70 bg-grund/85 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
+      <a href="/" class="mr-auto flex items-center gap-2.5 font-semibold text-titel">
+        <span class="grid size-8 place-items-center rounded-lg bg-marke text-sm font-bold text-white" aria-hidden="true">KI</span>
+        <span>KI für meinen Betrieb</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-[15px] md:flex" aria-label="Hauptnavigation">
+        <a class="hover:text-titel" href="#demo">Live-Demo</a>
+        <a class="hover:text-titel" href="#so-gehts">So funktioniert’s</a>
+        <a class="hover:text-titel" href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="#kontakt" class="hidden min-h-11 items-center rounded-full bg-marke px-5 text-[15px] font-semibold text-white hover:bg-[#7a55bb] sm:inline-flex">Erstgespräch vereinbaren</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- Hero -->
+    <section class="relative" aria-labelledby="hero-title">
+      <div class="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 md:min-h-[88svh]">
+        <span class="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-linie bg-karte px-3.5 py-1.5 text-sm text-marke-hell">
+          <span class="size-2 rounded-full bg-[#3ccf7a]" aria-hidden="true"></span>
+          Für Werkstätten, Autohäuser, Handwerk und Praxen
+        </span>
+        <h1 id="hero-title" class="max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+          Ihr Betrieb ist erreichbar – rund um die Uhr, ohne zusätzliches Personal.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
+          Ihr KI-Assistent beantwortet Kundenfragen, vergibt Termine und nimmt Rückrufe auf. Und Sie bekommen jede Anfrage sofort aufs Handy.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#demo" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-marke px-6 text-base font-semibold text-white hover:bg-[#7a55bb]">
+            Live-Demo ansehen
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          <a href="#kontakt" class="inline-flex min-h-12 items-center rounded-full border border-linie px-6 text-base font-semibold text-titel hover:border-marke">Kostenloses Erstgespräch</a>
+        </div>
+        <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-neben">
+          <li>✓ Keine Technikkenntnisse nötig</li>
+          <li>✓ Vertrag zur Auftragsverarbeitung (AVV) inklusive</li>
+          <li>✓ Persönlich aus dem Schwarzwald</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3D-Demo -->
+    <section id="demo" class="scroll-mt-16 bg-abschnitt py-16 sm:py-24" aria-labelledby="demo-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="mx-auto mb-10 max-w-3xl text-center">
+          <span class="text-sm font-semibold uppercase tracking-[.12em] text-marke-hell">Live-Demo</span>
+          <h2 id="demo-title" class="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">So sieht das für Ihre Kunden aus</h2>
+          <p class="mt-4 text-lg">
+            Sarah sitzt auf der Website eines Autohauses, beantwortet Fragen und trägt Termine ein.
+            Der Chef bekommt jede Anfrage sofort aufs Handy.
+          </p>
+        </div>
+        <DemoStage client:visible branche={branche} availableImages={availableImages} />
+        <p class="mx-auto mt-6 max-w-3xl text-center text-sm text-neben">{config.disclaimer}</p>
+      </div>
+    </section>
+
+    <!-- So funktioniert's -->
+    <section id="so-gehts" class="scroll-mt-16 py-16 sm:py-24" aria-labelledby="so-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id="so-title" class="text-3xl font-bold tracking-tight sm:text-4xl">Was in der Demo passiert</h2>
+        <ol class="mt-10 grid gap-5 md:grid-cols-3">
+          {steps.map((s) => (
+            <li class="rounded-2xl border border-linie bg-karte p-6">
+              <span class="grid size-10 place-items-center rounded-full bg-marke/20 font-bold text-marke-hell">{s.n}</span>
+              <h3 class="mt-4 text-xl font-semibold">{s.title}</h3>
+              <p class="mt-2 leading-relaxed">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="scroll-mt-16 bg-abschnitt py-16 sm:py-24" aria-labelledby="kontakt-title">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <span class="text-sm font-semibold uppercase tracking-[.12em] text-marke-hell">Kostenloses Erstgespräch</span>
+        <h2 id="kontakt-title" class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Lassen Sie uns über Ihren Betrieb sprechen</h2>
+        <p class="mt-4 text-lg">In 30 Minuten klären wir, wo ein Assistent Ihnen Arbeit abnimmt – und wo nicht. Unverbindlich und ohne Verkaufsdruck.</p>
+        <a href={`mailto:${MAIL}`} class="mt-8 inline-flex min-h-12 items-center rounded-full bg-marke px-7 text-base font-semibold text-white hover:bg-[#7a55bb]">{MAIL_TEXT}</a>
+        <p class="mt-4 text-sm text-neben">Antwort in der Regel innerhalb eines Werktags.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-linie">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-neben sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <span>© {new Date().getFullYear()} KI für meinen Betrieb</span>
+      <ul class="flex flex-wrap gap-5">
+        <li><a class="hover:text-titel" href="/ablauf">Ablauf</a></li>
+        <li><a class="hover:text-titel" href="/impressum">Impressum</a></li>
+        <li><a class="hover:text-titel" href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
+  </footer>
+</Base>

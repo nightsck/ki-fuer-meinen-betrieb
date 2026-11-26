@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+/* Schrift Inter, lokal aus public/fonts (keine externen Requests) */
+@font-face { font-family: 'Inter'; src: url('/fonts/Inter-Regular.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/Inter-Medium.woff') format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/Inter-SemiBold.woff') format('woff'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/Inter-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-grund: #0a0817;
+  --color-abschnitt: #100d24;
+  --color-karte: #171232;
+  --color-linie: #2a2350;
+  --color-marke: #6b47a8;
+  --color-marke-hell: #bba9f5;
+  --color-titel: #f3f0fb;
+  --color-text: #cfc9e6;
+  --color-neben: #9a93b8;
+}
+
+@layer base {
+  html { background: var(--color-grund); color-scheme: dark; scroll-behavior: smooth; }
+  body { background: var(--color-grund); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3 { color: var(--color-titel); }
+  :focus-visible { outline: 2px solid var(--color-marke-hell); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
