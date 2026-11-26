@@ -108,7 +108,7 @@ export default function DemoStage({ branche = 'autohaus', availableImages = [] }
           src={`${BASE}3d/fallback.webp`}
           srcSet={`${BASE}3d/fallback-1200.webp 1200w, ${BASE}3d/fallback.webp 2400w`}
           sizes="(min-width: 1280px) 1232px, 100vw"
-          alt="Aufgeklapptes Notebook auf einem dunklen Schreibtisch. Auf dem Bildschirm die Website eines Autohauses mit geöffnetem Chat-Assistenten, daneben ein Smartphone mit Benachrichtigung."
+          alt="Aufgeklapptes Notebook auf einem dunklen Schreibtisch. Auf dem Bildschirm die Website eines Autohauses mit geöffnetem Chat-Assistenten, oben eine Push-Benachrichtigung."
           width={2400}
           height={1350}
           decoding="async"
@@ -128,7 +128,7 @@ export default function DemoStage({ branche = 'autohaus', availableImages = [] }
             />
           </Suspense>
         )}
-        {show3d && variant === 'compact' && (
+        {show3d && (
           <div className={`ds-toast${state.notify ? ' is-on' : ''}`} aria-hidden="true">
             <span className="ds-toast-app">S</span>
             <span className="ds-toast-body">

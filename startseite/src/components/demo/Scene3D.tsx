@@ -8,7 +8,6 @@ import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLigh
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { BrancheConfig, DemoScene } from '../../data/demoScenes';
 import { BranchSite, SITE_SIZE, type SiteVariant } from './BranchSite';
-import { PhoneScreen } from './PhoneScreen';
 import type { PlayerState } from './useDemoPlayer';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -61,9 +60,6 @@ function useMaterials() {
       keys: new THREE.MeshStandardMaterial({ color: '#0b0b0d', metalness: 0, roughness: 0.82 }),
       trackpad: new THREE.MeshPhysicalMaterial({ color: '#3e4045', metalness: 0.2, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.5 }),
       touchbar: new THREE.MeshStandardMaterial({ color: '#050506', metalness: 0, roughness: 0.3 }),
-      phoneFrame: new THREE.MeshPhysicalMaterial({ color: '#2e3034', metalness: 1, roughness: 0.4, clearcoat: 0.1 }),
-      phoneGlass: new THREE.MeshPhysicalMaterial({ color: '#030304', metalness: 0, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03 }),
-      phoneLit: new THREE.MeshBasicMaterial({ color: new THREE.Color(0, 0, 0), toneMapped: false }),
       penMetal: new THREE.MeshPhysicalMaterial({ color: '#b8bbc1', metalness: 1, roughness: 0.22, clearcoat: 0.5 }),
       penBlack: new THREE.MeshStandardMaterial({ color: '#111113', metalness: 0.4, roughness: 0.4 }),
     }),
@@ -218,33 +214,6 @@ function Laptop({ props, night, mats }: { props: Scene3DProps; night: boolean; m
   );
 }
 
-/* ---------- Handy ---------- */
-
-const PHONE = { w: 2.05, d: 4.3, h: 0.2, screenW: 1.9, screenD: 4.12 };
-
-function Phone({ props, mats }: { props: Scene3DProps; mats: ReturnType<typeof useMaterials> }) {
-  const on = props.state.notify !== null;
-  const level = useRef(0);
-  useFrame((_, dt) => {
-    level.current = THREE.MathUtils.damp(level.current, on ? 1 : 0, on ? 5 : 2.5, dt);
-    const v = level.current * 0.55;
-    mats.phoneLit.color.setRGB(v * 0.9, v * 0.92, v);
-  });
-  const scale = (PHONE.screenW * HTML_PX_PER_UNIT) / 300;
-  return (
-    <group position={[7.1, TABLE_Y + PHONE.h / 2, 4.3]} rotation-y={-0.28}>
-      <RoundedBox args={[PHONE.w, PHONE.h, PHONE.d]} radius={0.09} smoothness={4} material={mats.phoneFrame} castShadow />
-      <RoundedBox args={[PHONE.w - 0.05, 0.02, PHONE.d - 0.05]} radius={0.01} smoothness={2} position={[0, PHONE.h / 2 - 0.004, 0]} material={mats.phoneGlass} />
-      <mesh rotation-x={-Math.PI / 2} position={[0, PHONE.h / 2 + 0.008, 0]} material={mats.phoneLit}>
-        <planeGeometry args={[PHONE.screenW, PHONE.screenD]} />
-      </mesh>
-      <Html transform position={[0, PHONE.h / 2 + 0.012, 0]} rotation-x={-Math.PI / 2} scale={scale} zIndexRange={[19, 0]} className="lt-html">
-        <PhoneScreen scene={props.scene} notify={props.state.notify} sender={props.config.bot.notifySender} />
-      </Html>
-    </group>
-  );
-}
-
 /* ---------- Notizbuch + Stift ---------- */
 
 function Desk({ mats }: { mats: ReturnType<typeof useMaterials> }) {
@@ -328,7 +297,7 @@ function Lights({ night }: { night: boolean }) {
 /* ---------- Kamera ---------- */
 
 const CAMERA = {
-  desktop: { pos: new THREE.Vector3(0, 9.8, 22.5), target: new THREE.Vector3(-0.2, 1.7, 2.4), fov: 30 },
+  desktop: { pos: new THREE.Vector3(-1.3, 9.8, 22.5), target: new THREE.Vector3(-1.5, 1.7, 2.4), fov: 30 },
   // Mobil: senkrecht vor dem Display (Displaymitte ≈ 0 | 2,78 | −0,74, Deckel 20,6° nach hinten geneigt)
   compact: { pos: new THREE.Vector3(0, 7.62, 13.25), target: new THREE.Vector3(0, 2.5, -0.35), fov: 30 },
 };
@@ -429,10 +398,7 @@ export default function Scene3D(props: Scene3DProps) {
           <Table />
           <Laptop props={props} night={night} mats={mats} />
           {variant === 'desktop' && (
-            <>
-              <Phone props={props} mats={mats} />
-              <Desk mats={mats} />
-            </>
+            <Desk mats={mats} />
           )}
           {/* drei-ContactShadows bildet mit three r187 in der Tiefe gespiegelt ab; die gespiegelte Gruppe gleicht das aus. */}
             <group scale={[1, 1, -1]} position={[0, 0, 2 * CS_Z]}>

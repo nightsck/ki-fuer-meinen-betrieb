@@ -13,7 +13,7 @@ Cloudflare Pages: Build-Befehl `npm run build`, Ausgabeordner `dist`.
 - `src/pages/index.astro` – Startseite; `<DemoStage client:visible branche="autohaus" />`
 - `src/data/demoScenes.ts` – Website im Bildschirm + alle Chat-Szenen (neue Branchen hier ergänzen)
 - `src/components/demo/DemoStage.tsx` – Insel: Tabs, Pause, Sichtbarkeit, Fallbacks; lädt three.js erst bei Sichtbarkeit
-- `src/components/demo/Scene3D.tsx` – 3D-Szene (Laptop, Handy, Notizbuch, Licht, Post-Processing)
+- `src/components/demo/Scene3D.tsx` – 3D-Szene (Laptop, Notizbuch, Licht, Post-Processing)
 - `src/components/demo/BranchSite.tsx` – Autohaus-Website + Chat-Widget Sarah + Mauszeiger (echtes HTML)
 - `src/components/demo/useDemoPlayer.ts` – Ablaufsteuerung (pausierbare Timer, sauberer Abbruch)
 - `public/3d/` – Modell, HDRI, Fallback-Bilder, `CREDITS.md` · `public/draco/` – Draco-Decoder lokal
